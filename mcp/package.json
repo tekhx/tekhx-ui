@@ -5,6 +5,14 @@
   "type": "module",
   "license": "MIT",
   "homepage": "https://ui.tekhx.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tekhx/tekhx-ui.git",
+    "directory": "mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/tekhx/tekhx-ui/issues"
+  },
   "bin": {
     "tekhx-ui-mcp": "./bin/tekhx-ui-mcp.mjs"
   },

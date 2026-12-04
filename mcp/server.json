@@ -4,13 +4,20 @@
   "title": "Tekhx UI",
   "description": "Search, read and add Tekhx UI React components (tables, forms, printable documents) to your app.",
   "websiteUrl": "https://ui.tekhx.com/docs/",
+  "repository": {
+    "url": "https://github.com/tekhx/tekhx-ui",
+    "source": "github",
+    "subfolder": "mcp"
+  },
   "version": "0.1.1",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "tekhx-ui-mcp",
       "version": "0.1.1",
-      "transport": { "type": "stdio" }
+      "transport": {
+        "type": "stdio"
+      }
     }
   ]
 }
