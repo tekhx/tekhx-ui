@@ -1,0 +1,86 @@
+/* DropdownMenu. A frosted panel (--tx-frost-overlay: blur + tint, opaque when frosting is
+   off), 30px items with a rounded highlight inset from the edge that follows focus,
+   shortcuts right-aligned. Grows out of the trigger ([data-side], [data-align]). */
+@layer tx.components {
+  .tx-menu {
+    --tx-fg-subtle: var(--tx-frost-fg-subtle);
+    position: fixed;
+    z-index: var(--tx-z-dropdown);
+    min-width: 200px;
+    max-width: min(320px, calc(100vw - 16px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 5px;
+    background: var(--tx-frost-overlay);
+    -webkit-backdrop-filter: var(--tx-frost-filter);
+    backdrop-filter: var(--tx-frost-filter);
+    color: var(--tx-fg);
+    border: 0.5px solid var(--tx-float-edge);
+    border-radius: var(--tx-r-md);
+    box-shadow: var(--tx-elev-float);
+    font-family: var(--tx-font-sans);
+    font-size: var(--tx-fs-md);
+    line-height: var(--tx-lh-tight);
+    outline: none;
+    transform-origin: var(--tx-origin);
+    animation: tx-menu-in var(--tx-dur) var(--tx-ease);
+  }
+  /* Above a Dialog or Popover it was opened from. */
+  .tx-menu[data-sub] { z-index: calc(var(--tx-z-dropdown) + 1); }
+  .tx-menu[data-state="closed"] { animation: tx-menu-out var(--tx-dur-fast) var(--tx-ease) forwards; }
+
+  .tx-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 30px;
+    padding: 5px 8px;
+    border-radius: calc(var(--tx-r-md) - 6px);
+    color: var(--tx-fg);
+    cursor: default;
+    user-select: none;
+    outline: none;
+    scroll-margin: 4px;
+  }
+  /* The highlight is the accent itself, its text the accent's ink — as on the Mac. An open
+     submenu's parent keeps a quieter tint while focus is inside the submenu. */
+  .tx-menu-item[aria-expanded="true"] { background: color-mix(in srgb, var(--tx-fg) 8%, transparent); }
+  .tx-menu-item:focus,
+  .tx-menu-item:focus-visible { outline: none; background: var(--tx-accent); color: var(--tx-accent-fg); }
+  .tx-menu-item:focus :is(.tx-menu-lead, .tx-menu-trail) { color: inherit; }
+  .tx-menu-item[data-disabled] { color: var(--tx-fg-disabled); }
+  .tx-menu-item[data-disabled] .tx-menu-lead { color: inherit; }
+  .tx-menu-item[data-tone="danger"]:not([data-disabled]) { color: var(--tx-danger-text); }
+  .tx-menu-item[data-tone="danger"]:not([data-disabled]):focus { background: var(--tx-danger); color: var(--tx-danger-fg); }
+  .tx-menu-item[data-disabled]:focus { background: color-mix(in srgb, var(--tx-fg) 6%, transparent); color: var(--tx-fg-disabled); }
+
+  .tx-menu-lead {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+    color: var(--tx-fg-muted);
+  }
+  .tx-menu-item[data-tone="danger"] .tx-menu-lead,
+  .tx-menu-item[aria-checked="true"] .tx-menu-lead { color: inherit; }
+  .tx-menu-label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* Shortcut hints sit flush right, in the quiet ink, keys spaced like the Mac's: "⇧⌘P". */
+  .tx-menu-trail { display: inline-flex; align-items: center; flex: none; margin-left: auto; padding-left: 20px; color: var(--tx-fg-subtle); }
+  .tx-menu-shortcut { font-family: inherit; font-size: var(--tx-fs-sm); letter-spacing: var(--tx-tracking-label); font-variant-numeric: tabular-nums; }
+  .tx-menu-chevron { font-size: 16px; margin-right: -2px; }
+  .tx-menu-dot { width: 7px; height: 7px; border-radius: var(--tx-r-full); background: currentColor; }
+
+  .tx-menu-group-label {
+    padding: 7px 8px 3px;
+    font-size: 11px;
+    font-weight: var(--tx-fw-semibold);
+    letter-spacing: var(--tx-tracking-label);
+    color: var(--tx-fg-subtle);
+  }
+  .tx-menu-separator { height: 1px; margin: 5px 8px; background: color-mix(in srgb, var(--tx-fg) 10%, transparent); }
+
+  @keyframes tx-menu-in { from { opacity: 0; scale: 0.95; } }
+  @keyframes tx-menu-out { to { opacity: 0; } }
+}

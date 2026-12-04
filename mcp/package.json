@@ -1,0 +1,31 @@
+{
+  "name": "tekhx-ui-mcp",
+  "version": "0.1.1",
+  "description": "MCP server for Tekhx UI — lets Claude Code, Cursor and other AI editors search, read and add Tekhx UI components.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://ui.tekhx.com",
+  "bin": {
+    "tekhx-ui-mcp": "./bin/tekhx-ui-mcp.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "dependencies": {
+    "tekhx-ui": "^0.1.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "react",
+    "ui",
+    "components",
+    "tekhx"
+  ],
+  "mcpName": "io.github.tekhx/tekhx-ui"
+}

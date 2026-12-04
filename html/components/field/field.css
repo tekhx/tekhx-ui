@@ -1,0 +1,14 @@
+@layer tx.components {
+  .tx-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .tx-field[data-orientation="horizontal"] { display: grid; grid-template-columns: minmax(120px, 30%) minmax(0, 1fr); align-items: start; gap: 6px 16px; }
+  .tx-field[data-orientation="horizontal"] > .tx-field-label-row { min-height: var(--tx-h-md); }
+  .tx-field-label-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
+  .tx-field-label { font-size: var(--tx-fs-sm); font-weight: var(--tx-fw-medium); color: var(--tx-fg); line-height: var(--tx-lh-tight); }
+  .tx-field[data-disabled] .tx-field-label { color: var(--tx-fg-disabled); }
+  .tx-field-required { margin-left: 3px; color: var(--tx-danger-text); }
+  .tx-field-aside { font-size: var(--tx-fs-sm); color: var(--tx-fg-subtle); }
+  .tx-field-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .tx-field-hint, .tx-field-error { font-size: var(--tx-fs-sm); line-height: var(--tx-lh-tight); }
+  .tx-field-hint { color: var(--tx-fg-subtle); }
+  .tx-field-error { color: var(--tx-danger-text); }
+}

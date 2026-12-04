@@ -1,0 +1,7 @@
+/* Money. Hooks: [data-sign="negative|zero|positive"], [data-colored]. */
+@layer tx.components {
+  .tx-money { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tx-money[data-colored][data-sign="negative"] { color: var(--tx-danger-text); }
+  .tx-money[data-colored][data-signed][data-sign="positive"] { color: var(--tx-success-text); }
+  .tx-money[data-sign="zero"] { color: var(--tx-fg-muted); }
+}

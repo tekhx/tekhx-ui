@@ -1,0 +1,285 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   Tekhx UI — design tokens
+   ══════════════════════════════════════════════════════════════════════════
+   Every component reads these and nothing else. Re-brand by overriding a few
+   of them in your own CSS — most often just `--tx-accent` (and its `-hover`,
+   `-text` partners) under `:root` and `[data-theme="dark"]` — or let the kit derive
+   them all from one hex: `<AliveProvider colors={{ accent: "#1f3b63" }}>` / `brandColorCss()`.
+
+   Rules the values keep:
+   - Light is paper: every surface is OPAQUE. Dark is night teal, where faint
+     translucency on panels is the material.
+   - One shadow scale, a hairline border, no bevels or gradients.
+   - Geometry (radius, heights, type) is theme-independent and lives on :root.
+   Default palette: Tekhx — teal accent on cream paper / night teal. */
+
+@layer tx.tokens {
+  :root {
+    /* Type */
+    --tx-font-sans: "Tekhx Sans", "Tekhx Sans Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --tx-font-mono: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    --tx-fs-xs: 12px;
+    --tx-fs-sm: 13px;
+    --tx-fs-md: 14px;   /* base */
+    --tx-fs-lg: 16px;
+    --tx-fs-xl: 18px;
+    --tx-fs-2xl: 20px;
+    --tx-fs-3xl: 24px;
+    --tx-fs-4xl: 30px;
+    --tx-lh-tight: 1.25;
+    --tx-lh: 1.5;
+    --tx-fw-regular: 400;
+    --tx-fw-medium: 500;
+    --tx-fw-semibold: 600;
+    --tx-fw-bold: 700;
+
+    /* Geometry */
+    --tx-r-sm: 7px;    /* controls, badges */
+    --tx-r-md: 12px;   /* cards, menus, popovers */
+    --tx-r-lg: 14px;   /* dialogs, drawers */
+    --tx-r-full: 999px;
+    --tx-h-sm: 32px;   /* control heights — border included */
+    --tx-h-md: 36px;
+    --tx-h-lg: 40px;
+    --tx-space-1: 4px;
+    --tx-space-2: 8px;
+    --tx-space-3: 12px;
+    --tx-space-4: 16px;
+    --tx-space-5: 20px;
+    --tx-space-6: 24px;
+    --tx-space-8: 32px;
+
+    /* Motion */
+    --tx-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --tx-dur-fast: 120ms;
+    --tx-dur: 180ms;
+
+    /* Scrollbars: 12px lane, 2px inset, so the thumb is an 8px pill. */
+    --tx-scroll-size: 12px;
+    --tx-scroll-inset: 2px;
+
+    /* Tracking, the way the system fonts set it: tighter as text grows, a hair open on
+       small labels so they stay legible. Components apply them by size. */
+    --tx-tracking-display: -0.022em;  /* 24px and up: page titles, big figures */
+    --tx-tracking-title: -0.014em;    /* 16–20px: card, dialog, section titles */
+    --tx-tracking-body: -0.006em;     /* 13–14px: headings set in body size */
+    --tx-tracking-label: 0.01em;      /* 11–12px: labels, badges, hints */
+    --tx-tracking-caps: 0.06em;       /* small uppercase: section headers */
+
+    /* Frosted chrome — sidebar, top bar, menus, popovers, tooltips, hover cards, dialogs,
+       drawers, the command palette and toasts. Cards, tables, forms and prints stay opaque.
+       --tx-frost is 1 (frosted) or 0 (opaque): it drops to 0 without backdrop-filter, when
+       the viewer asks for reduced transparency, and when AliveProvider's "transparency"
+       effect is off. Each surface's tint (below, per theme) keeps its text AA over anything.
+       The tint is the real guard, not the blur: Chrome's software compositor (no GPU — VMs,
+       remote desktops, blocklisted drivers, headless) blurs a 30px backdrop only partly at
+       2x and not at all at 40px+, so whatever the tint lets through arrives SHARP. Behind a
+       96% menu, sharp table text peaks at 4/255 (unreadable); at 86% it was 15/255 — a
+       legible ghost. The blur is 24px because the software path keeps more of it than at 30. */
+    --tx-frost: 1;
+    --tx-frost-blur: 24px;
+    --tx-frost-saturate: 180%;
+
+    /* Layers — anything that drops down from a control sits ABOVE a modal,
+       because menus, selects and popovers are opened from inside dialogs. */
+    --tx-z-overlay: 1000;   /* modal scrim */
+    --tx-z-modal: 1010;     /* dialog, drawer */
+    --tx-z-dropdown: 1100;  /* menu, select list */
+    --tx-z-popover: 1150;   /* popover */
+    --tx-z-toast: 1300;
+    --tx-z-tooltip: 1400;
+  }
+
+  /* ── Light — paper ─────────────────────────────────────────────────────── */
+  :root,
+  [data-theme="light"] {
+    color-scheme: light;
+
+    --tx-bg: #f5f0e8;              /* the page */
+    --tx-surface: #ffffff;         /* card, panel */
+
+    /* Chart series, in this order (never cycled): calm classic hues — teal, old gold, slate, brick,
+       plum, sage, indigo, rose. Validated as a set on white: lightness band, chroma, adjacent
+       colour-blind separation, normal-vision ΔE ≥ 16, every one ≥ 3:1. */
+    --tx-chart-1: #00809a; --tx-chart-2: #c7861c; --tx-chart-3: #4767b5; --tx-chart-4: #b84f37;
+    --tx-chart-5: #93519d; --tx-chart-6: #4f9a55; --tx-chart-7: #3a4fa0; --tx-chart-8: #d0688a;
+    --tx-chart-grid: #ebe6de;
+    --tx-surface-2: #faf7f2;       /* subtle band, table header, sunken well */
+    --tx-surface-3: #f0ebe3;       /* hover on a subtle band, tracks */
+    --tx-overlay: #ffffff;         /* menus, popovers, dialogs */
+    --tx-control: #ffffff;         /* input face */
+    --tx-control-hover: #fbf9f5;
+
+    --tx-fg: #10191b;              /* body text and headings */
+    --tx-fg-muted: #44535a;        /* secondary text, labels */
+    --tx-fg-subtle: #5c696e;       /* hints, placeholders — AA (≥ 4.5:1) on page, surfaces, bands and hairline */
+    --tx-fg-disabled: #a3acaf;
+
+    --tx-border: #dcd6cc;
+    --tx-border-strong: #c3bcb1;
+    /* The edge that tells a form control apart (input, select, checkbox, radio, switch): ≥ 3:1 against
+       white and the page (WCAG 1.4.11). Dividers and card edges keep the quiet --tx-border. */
+    --tx-control-border: #8f887e;
+    --tx-control-border-hover: #6f695f;
+    --tx-hairline: #ebe6de;
+    --tx-scrim: rgb(16 25 27 / 0.45);
+
+    --tx-accent: #2f5e69;          /* fills: buttons, selected, progress — Tekhx teal */
+    --tx-accent-hover: #274f59;
+    --tx-accent-fg: #ffffff;       /* text on an accent fill */
+    --tx-accent-text: #2b5661;     /* the accent as text — AA on paper */
+    --tx-accent-subtle: #e2ebec;   /* opaque tint: selected row, soft badge */
+    --tx-accent-border: #a9c4ca;
+    --tx-ring: #2f5e69;                 /* focus outline: solid, crisp on paper and on white */
+    --tx-ring-soft: rgb(47 94 105 / 0.22); /* the glow around a focused field */
+
+    /* Calm, classic tones to sit with the teal and the cream paper: dusk slate,
+       sage forest, old gold, brick. Every pair is AA (text ≥ 5.9:1, fills ≥ 5:1 with white). */
+    --tx-info: #3e5f87;      --tx-info-subtle: #e4e9f0;      --tx-info-text: #35547a;
+    --tx-success: #3c7150;   --tx-success-subtle: #e3ece3;   --tx-success-text: #2f5f41;
+    --tx-warning: #966418;   --tx-warning-subtle: #f3e8d3;   --tx-warning-text: #77500f;
+    --tx-danger: #a2442f;    --tx-danger-subtle: #f4e0da;    --tx-danger-text: #8e3a28;
+    --tx-neutral: #5b676c;   --tx-neutral-subtle: #ece8e1;   --tx-neutral-text: #44535a;
+    --tx-on-tone: #ffffff;         /* text on an info/success/warning/danger fill */
+    /* Count badges (unread, queue sizes): always white figures on red, 4.5:1 or better in both themes. */
+    --tx-count-bg: var(--tx-danger); --tx-count-fg: #ffffff;
+    /* Text on each tone's own fill. They follow --tx-on-tone; brand colours set them one by one,
+       because a light picked tone (a yellow warning) needs ink while the others keep white. */
+    --tx-info-fg: var(--tx-on-tone); --tx-success-fg: var(--tx-on-tone);
+    --tx-warning-fg: var(--tx-on-tone); --tx-danger-fg: var(--tx-on-tone);
+    --tx-neutral-solid: #1f2d31;   /* the neutral fill: a near-black button */
+    --tx-neutral-solid-hover: #10191b;
+    --tx-neutral-solid-fg: #ffffff;
+
+    --tx-elev-1: 0 1px 2px rgb(16 25 27 / 0.06), 0 1px 3px rgb(16 25 27 / 0.06);
+    --tx-elev-2: 0 4px 12px rgb(16 25 27 / 0.08), 0 1px 3px rgb(16 25 27 / 0.06);
+    --tx-elev-3: 0 16px 40px rgb(16 25 27 / 0.16), 0 2px 6px rgb(16 25 27 / 0.08);
+    /* Floating chrome (menus, popovers, hover cards) and windows (dialogs, drawers): a crisp
+       0.5px edge (--tx-float-edge, drawn as the border) under layered soft shadows. */
+    --tx-float-edge: rgb(16 25 27 / 0.16);
+    --tx-elev-float: 0 1px 2px rgb(16 25 27 / 0.05), 0 6px 16px -4px rgb(16 25 27 / 0.12), 0 20px 44px -12px rgb(16 25 27 / 0.2);
+    --tx-elev-window: 0 2px 4px rgb(16 25 27 / 0.05), 0 14px 32px -8px rgb(16 25 27 / 0.18), 0 40px 80px -24px rgb(16 25 27 / 0.3);
+    /* The lit top edge of a raised surface — none on paper, a faint one at night. */
+    --tx-highlight: inset 0 0 0 0 transparent;
+
+    /* Frost tints: how much of each frosted surface is its own colour (the rest is the
+       blurred page). Checked against pure black behind: every text token stays AA. High
+       enough that a page under it never reads as text even where the browser fails to blur
+       (see --tx-frost-blur above): 96% on what opens over data, 94% on the frame. */
+    --tx-frost-tint-bar: 94%;      /* top bar, fixed footer (on --tx-bg) */
+    --tx-frost-tint-side: 94%;     /* sidebar — also a drawer over the page on phones (on --tx-surface) */
+    --tx-frost-tint-overlay: 96%;  /* menus, popovers, dialogs, toasts (on --tx-overlay) */
+    --tx-frost-tint-tooltip: 96%;  /* tooltips (on --tx-neutral-solid) */
+
+    --tx-paper: #fbf8f3;
+
+    /* Scrollbars: a quiet ink tint, darker under the pointer and while dragged. */
+    --tx-scroll-thumb: color-mix(in srgb, var(--tx-fg) 22%, transparent);
+    --tx-scroll-thumb-hover: color-mix(in srgb, var(--tx-fg) 40%, transparent);
+    --tx-scroll-thumb-active: color-mix(in srgb, var(--tx-fg) 55%, transparent);           /* a document previewed on screen (white when printed) */
+  }
+
+  /* ── Dark — night teal ─────────────────────────────────────────────────── */
+  [data-theme="dark"] {
+    color-scheme: dark;
+
+    --tx-bg: #0a1a1e;
+    --tx-surface: #12292f;
+
+    /* The same eight hues, stepped for the night-teal surface (validated: all checks pass, ≥ 3:1). */
+    --tx-chart-1: #1fa2b8; --tx-chart-2: #c98c28; --tx-chart-3: #6b8edb; --tx-chart-4: #de6f4f;
+    --tx-chart-5: #b67bcc; --tx-chart-6: #4ca55d; --tx-chart-7: #9889ec; --tx-chart-8: #dc779a;
+    --tx-chart-grid: #1f3b42;
+    --tx-surface-2: #0f2328;
+    --tx-surface-3: #1a353c;
+    --tx-overlay: #163038;
+    --tx-control: #0e2227;
+    --tx-control-hover: #12292f;
+
+    --tx-fg: #eef5f4;
+    --tx-fg-muted: #b3c8c7;
+    --tx-fg-subtle: #8aa4a4;
+    --tx-fg-disabled: #56706f;
+
+    --tx-border: #24434b;
+    --tx-border-strong: #33575f;
+    --tx-control-border: #527880;       /* ≥ 3:1 against the control face, the surfaces and the page */
+    --tx-control-border-hover: #6a929a;
+    --tx-hairline: #1b363d;
+    --tx-scrim: rgb(3 10 12 / 0.65);
+
+    --tx-accent: #5b95a1;
+    --tx-accent-hover: #6aa5b1;
+    --tx-accent-fg: #061214;
+    --tx-accent-text: #92c7d1;
+    --tx-accent-subtle: #173a42;
+    --tx-accent-border: #2f5c66;
+    --tx-ring: #92c7d1;
+    --tx-ring-soft: rgb(146 199 209 / 0.28);
+
+    --tx-info: #7f9cc4;      --tx-info-subtle: #18283a;      --tx-info-text: #a9bfdc;
+    --tx-success: #6aa883;   --tx-success-subtle: #15291d;   --tx-success-text: #9ccdb0;
+    --tx-warning: #c79a4e;   --tx-warning-subtle: #322510;   --tx-warning-text: #e2c086;
+    --tx-danger: #cf7a66;    --tx-danger-subtle: #351c16;    --tx-danger-text: #e8a898;
+    --tx-neutral: #8aa4a4;   --tx-neutral-subtle: #1b363d;   --tx-neutral-text: #b3c8c7;
+    --tx-on-tone: #0a1a1e;
+    --tx-count-bg: #b8432c; --tx-count-fg: #ffffff;   /* deeper than --tx-danger so white figures read (5.4:1) */
+    --tx-info-fg: var(--tx-on-tone); --tx-success-fg: var(--tx-on-tone);
+    --tx-warning-fg: var(--tx-on-tone); --tx-danger-fg: var(--tx-on-tone);
+    --tx-neutral-solid: #e3eeed;
+    --tx-neutral-solid-hover: #ffffff;
+    --tx-neutral-solid-fg: #0a1a1e;
+
+    --tx-scroll-thumb: color-mix(in srgb, var(--tx-fg) 20%, transparent);
+    --tx-scroll-thumb-hover: color-mix(in srgb, var(--tx-fg) 36%, transparent);
+    --tx-scroll-thumb-active: color-mix(in srgb, var(--tx-fg) 50%, transparent);
+
+    --tx-elev-1: 0 1px 2px rgb(0 0 0 / 0.35);
+    --tx-elev-2: 0 6px 16px rgb(0 0 0 / 0.4), 0 1px 3px rgb(0 0 0 / 0.3);
+    --tx-elev-3: 0 18px 44px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.35);
+    --tx-float-edge: rgb(0 0 0 / 0.55);
+    --tx-elev-float: inset 0 0.5px 0 rgb(255 255 255 / 0.1), 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 20px -4px rgb(0 0 0 / 0.45), 0 24px 48px -12px rgb(0 0 0 / 0.55);
+    --tx-elev-window: inset 0 0.5px 0 rgb(255 255 255 / 0.1), 0 2px 4px rgb(0 0 0 / 0.3), 0 18px 40px -8px rgb(0 0 0 / 0.5), 0 48px 90px -24px rgb(0 0 0 / 0.65);
+    --tx-highlight: inset 0 1px 0 rgb(255 255 255 / 0.045);
+
+    --tx-frost-tint-bar: 94%;
+    --tx-frost-tint-side: 94%;
+    --tx-frost-tint-overlay: 96%;
+    --tx-frost-tint-tooltip: 96%;
+  }
+
+  /* ── Frosted chrome, resolved ──────────────────────────────────────────────
+     Mixed on every element that can change an input (a theme, a brand-colour scope, an
+     effects switch), so a nested scope frosts with its own colours. Text on frost uses
+     --tx-frost-fg-subtle in place of --tx-fg-subtle: three quarters of the way to muted,
+     which keeps hints AA over a black (light theme) or white (dark theme) backdrop. */
+  :root, [data-theme], [data-tx-colors], [data-tx-effects-off] {
+    --tx-frost-filter: blur(calc(var(--tx-frost-blur) * var(--tx-frost))) saturate(calc(100% + (var(--tx-frost-saturate) - 100%) * var(--tx-frost)));
+    --tx-frost-bar: color-mix(in srgb, var(--tx-bg) calc(100% - (100% - var(--tx-frost-tint-bar)) * var(--tx-frost)), transparent);
+    --tx-frost-side: color-mix(in srgb, var(--tx-surface) calc(100% - (100% - var(--tx-frost-tint-side)) * var(--tx-frost)), transparent);
+    --tx-frost-overlay: color-mix(in srgb, var(--tx-overlay) calc(100% - (100% - var(--tx-frost-tint-overlay)) * var(--tx-frost)), transparent);
+    --tx-frost-tooltip: color-mix(in srgb, var(--tx-neutral-solid) calc(100% - (100% - var(--tx-frost-tint-tooltip)) * var(--tx-frost)), transparent);
+    --tx-frost-fg-subtle: color-mix(in srgb, var(--tx-fg-muted) calc(75% * var(--tx-frost)), var(--tx-fg-subtle));
+    /* Focus, the macOS way: a soft accent halo hugging the control (≥ 3:1 on the page). */
+    --tx-ring-halo: color-mix(in srgb, var(--tx-ring) 72%, transparent);
+    --tx-focus-ring: 3px solid var(--tx-ring-halo);
+    --tx-focus-offset: 1px;
+  }
+  /* Opaque where frosting cannot work or is not wanted. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root { --tx-frost: 0; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    :root { --tx-frost: 0; }
+  }
+  [data-tx-effects-off~="transparency"] { --tx-frost: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root { --tx-dur-fast: 0ms; --tx-dur: 0ms; }
+  }
+  /* A finger, not a pointer (phones, tablets): every control is at least 40px tall, the smallest target
+     a thumb hits reliably. Buttons, icon buttons, inputs and selects all read these. */
+  @media (pointer: coarse) {
+    :root { --tx-h-sm: 40px; --tx-h-md: 40px; --tx-h-lg: 44px; }
+  }
+}

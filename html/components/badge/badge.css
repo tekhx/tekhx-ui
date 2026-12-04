@@ -1,0 +1,43 @@
+/* Badge and StatusBadge. Restyle with [data-tone], [data-variant], [data-size];
+   StatusBadge adds [data-status="paid"] etc. for per-status overrides. */
+@layer tx.components {
+  .tx-badge {
+    --_c: var(--tx-neutral);
+    --_c-subtle: var(--tx-neutral-subtle);
+    --_c-text: var(--tx-neutral-text);
+    --_c-fg: var(--tx-on-tone);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    max-width: 100%;
+    height: 22px;
+    padding: 0 9px;
+    border: 1px solid transparent;
+    border-radius: var(--tx-r-full);
+    font-size: var(--tx-fs-xs);
+    font-weight: var(--tx-fw-medium);
+    letter-spacing: var(--tx-tracking-label);
+    line-height: 1;
+    white-space: nowrap;
+    vertical-align: middle;
+    font-variant-numeric: tabular-nums;
+  }
+  .tx-badge[data-size="sm"] { height: 20px; padding: 0 7px; gap: 4px; }
+  .tx-badge-label { overflow: hidden; text-overflow: ellipsis; }
+  .tx-badge-icon { display: inline-flex; flex: none; font-size: 12px; margin-left: -1px; }
+  .tx-badge-icon > svg { display: block; width: 12px; height: 12px; }
+  .tx-badge-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--_c); }
+
+  .tx-badge[data-tone="accent"]  { --_c: var(--tx-accent);  --_c-subtle: var(--tx-accent-subtle);  --_c-text: var(--tx-accent-text); --_c-fg: var(--tx-accent-fg); }
+  .tx-badge[data-tone="info"]    { --_c-fg: var(--tx-info-fg); --_c: var(--tx-info);    --_c-subtle: var(--tx-info-subtle);    --_c-text: var(--tx-info-text); }
+  .tx-badge[data-tone="success"] { --_c-fg: var(--tx-success-fg); --_c: var(--tx-success); --_c-subtle: var(--tx-success-subtle); --_c-text: var(--tx-success-text); }
+  .tx-badge[data-tone="warning"] { --_c-fg: var(--tx-warning-fg); --_c: var(--tx-warning); --_c-subtle: var(--tx-warning-subtle); --_c-text: var(--tx-warning-text); }
+  .tx-badge[data-tone="danger"]  { --_c-fg: var(--tx-danger-fg); --_c: var(--tx-danger);  --_c-subtle: var(--tx-danger-subtle);  --_c-text: var(--tx-danger-text); }
+  .tx-badge[data-tone="neutral"][data-variant="solid"] { --_c: var(--tx-neutral-solid); --_c-fg: var(--tx-neutral-solid-fg); }
+
+  .tx-badge[data-variant="soft"] { background: var(--_c-subtle); color: var(--_c-text); }
+  .tx-badge[data-variant="solid"] { background: var(--_c); color: var(--_c-fg); }
+  .tx-badge[data-variant="solid"] .tx-badge-dot { background: currentColor; }
+  .tx-badge[data-variant="outline"] { background: var(--tx-surface); color: var(--_c-text); border-color: color-mix(in srgb, var(--_c) 45%, var(--tx-border)); }
+  .tx-badge[data-variant="outline"][data-tone="neutral"] { border-color: var(--tx-border-strong); }
+}

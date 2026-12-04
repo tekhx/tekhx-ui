@@ -1,0 +1,53 @@
+/* Progress and ProgressCircle. Restyle with [data-tone], [data-size],
+   [data-state="loading"|"complete"|"indeterminate"]. */
+@layer tx.components {
+  .tx-progress,
+  .tx-progress-circle {
+    --_c: var(--tx-accent);
+    --_track: var(--tx-surface-3);
+  }
+  .tx-progress[data-tone="neutral"], .tx-progress-circle[data-tone="neutral"] { --_c: var(--tx-neutral); }
+  .tx-progress[data-tone="info"],    .tx-progress-circle[data-tone="info"]    { --_c: var(--tx-info); }
+  .tx-progress[data-tone="success"], .tx-progress-circle[data-tone="success"] { --_c: var(--tx-success); }
+  .tx-progress[data-tone="warning"], .tx-progress-circle[data-tone="warning"] { --_c: var(--tx-warning); }
+  .tx-progress[data-tone="danger"],  .tx-progress-circle[data-tone="danger"]  { --_c: var(--tx-danger); }
+
+  /* Linear */
+  .tx-progress { --_h: 6px; display: flex; flex-direction: column; gap: 6px; width: 100%; min-width: 0; }
+  .tx-progress[data-size="sm"] { --_h: 4px; }
+  .tx-progress[data-size="lg"] { --_h: 10px; }
+  .tx-progress-header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .tx-progress-label { font-size: var(--tx-fs-sm); font-weight: var(--tx-fw-medium); color: var(--tx-fg); min-width: 0; }
+  .tx-progress-value { flex: none; font-size: var(--tx-fs-sm); color: var(--tx-fg-muted); font-variant-numeric: tabular-nums; }
+  .tx-progress-track { position: relative; height: var(--_h); overflow: hidden; border-radius: var(--tx-r-full); background: var(--_track); }
+  .tx-progress-fill {
+    height: 100%;
+    width: 100%;
+    border-radius: inherit;
+    background: var(--_c);
+    transform-origin: left center;
+    transform: scaleX(var(--_ratio, 0));
+    transition: transform var(--tx-dur) var(--tx-ease);
+  }
+  .tx-progress[data-state="indeterminate"] .tx-progress-fill {
+    width: 40%;
+    animation: tx-progress-slide 1.4s var(--tx-ease) infinite;
+  }
+  @keyframes tx-progress-slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+
+  /* Circle */
+  .tx-progress-circle { display: inline-flex; align-items: center; gap: 10px; vertical-align: middle; }
+  .tx-progress-ring { position: relative; display: inline-grid; place-items: center; flex: none; }
+  .tx-progress-ring > svg { display: block; grid-area: 1 / 1; overflow: visible; }
+  .tx-progress-ring-track { stroke: var(--_track); }
+  .tx-progress-ring-fill { stroke: var(--_c); transition: stroke-dashoffset var(--tx-dur) var(--tx-ease); }
+  .tx-progress-circle[data-state="indeterminate"] .tx-progress-ring > svg { animation: tx-progress-spin 0.9s linear infinite; }
+  @keyframes tx-progress-spin { to { transform: rotate(360deg); } }
+  .tx-progress-ring-value { grid-area: 1 / 1; font-size: 11px; font-weight: var(--tx-fw-semibold); color: var(--tx-fg); font-variant-numeric: tabular-nums; }
+  .tx-progress-circle[data-size="lg"] .tx-progress-ring-value { font-size: var(--tx-fs-md); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tx-progress[data-state="indeterminate"] .tx-progress-fill { animation: none; transform: translateX(75%); opacity: 0.7; }
+    .tx-progress-circle[data-state="indeterminate"] .tx-progress-ring > svg { animation: none; }
+  }
+}

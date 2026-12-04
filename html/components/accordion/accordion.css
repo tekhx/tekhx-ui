@@ -1,0 +1,109 @@
+/* Accordion. Restyle with [data-variant] (line | contained | separated), [data-size], and
+   .tx-accordion-item[data-state="open"]. The panel opens by animating its grid row from 0fr
+   to 1fr, so it needs no measured height; motion "off" and reduced motion make it instant. */
+@layer tx.components {
+  .tx-accordion {
+    --_px: 0px;
+    --_py: 14px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--tx-fg);
+  }
+  .tx-accordion[data-size="sm"] { --_py: 10px; }
+  .tx-accordion[data-variant="contained"],
+  .tx-accordion[data-variant="separated"] { --_px: 16px; }
+
+  .tx-accordion-item { min-width: 0; }
+  .tx-accordion[data-variant="line"] > .tx-accordion-item { border-bottom: 1px solid var(--tx-hairline); }
+  .tx-accordion[data-variant="contained"] {
+    background: var(--tx-surface);
+    border: 1px solid var(--tx-border);
+    border-radius: var(--tx-r-md);
+    box-shadow: var(--tx-elev-1);
+    overflow: hidden;
+  }
+  .tx-accordion[data-variant="contained"] > .tx-accordion-item + .tx-accordion-item { border-top: 1px solid var(--tx-hairline); }
+  .tx-accordion[data-variant="separated"] { gap: 8px; }
+  .tx-accordion[data-variant="separated"] > .tx-accordion-item {
+    background: var(--tx-surface);
+    border: 1px solid var(--tx-border);
+    border-radius: var(--tx-r-md);
+    box-shadow: var(--tx-elev-1);
+    transition: border-color var(--tx-dur-fast) var(--tx-ease);
+  }
+  .tx-accordion[data-variant="separated"] > .tx-accordion-item[data-state="open"] { border-color: var(--tx-border-strong); }
+
+  .tx-accordion-heading { margin: 0; font: inherit; }
+  .tx-accordion-trigger {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: var(--_py) var(--_px);
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition: background-color var(--tx-dur-fast) var(--tx-ease), color var(--tx-dur-fast) var(--tx-ease);
+  }
+  .tx-accordion[data-variant="separated"] .tx-accordion-trigger { border-radius: calc(var(--tx-r-md) - 1px); }
+  .tx-accordion[data-variant="separated"] .tx-accordion-item[data-state="open"] .tx-accordion-trigger { border-end-start-radius: 0; border-end-end-radius: 0; }
+  .tx-accordion-trigger:hover:not(:disabled) .tx-accordion-label { color: var(--tx-accent-text); }
+  .tx-accordion:not([data-variant="line"]) .tx-accordion-trigger:hover:not(:disabled) { background: var(--tx-surface-2); }
+  .tx-accordion-trigger:focus-visible { outline: var(--tx-focus-ring); outline-offset: -2px; border-radius: var(--tx-r-sm); }
+  .tx-accordion-trigger:disabled { cursor: not-allowed; opacity: 0.55; }
+
+  .tx-accordion-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--tx-r-sm);
+    background: var(--tx-surface-3);
+    color: var(--tx-fg-muted);
+  }
+  .tx-accordion-item[data-state="open"] .tx-accordion-icon { background: var(--tx-accent-subtle); color: var(--tx-accent-text); }
+  .tx-accordion-title { display: grid; gap: 2px; flex: 1 1 auto; min-width: 0; }
+  .tx-accordion-label { font-size: var(--tx-fs-md); font-weight: var(--tx-fw-semibold); line-height: var(--tx-lh-tight); transition: color var(--tx-dur-fast) var(--tx-ease); }
+  .tx-accordion[data-size="sm"] .tx-accordion-label { font-size: var(--tx-fs-sm); }
+  .tx-accordion-description { font-size: var(--tx-fs-sm); line-height: var(--tx-lh); color: var(--tx-fg-subtle); }
+  .tx-accordion-meta { display: inline-flex; align-items: center; gap: 6px; flex: none; font-size: var(--tx-fs-sm); color: var(--tx-fg-subtle); }
+  .tx-accordion-chevron {
+    flex: none;
+    color: var(--tx-fg-subtle);
+    transition: rotate var(--tx-dur) var(--tx-ease);
+  }
+  .tx-accordion-item[data-state="open"] > .tx-accordion-heading .tx-accordion-chevron { rotate: 180deg; }
+
+  .tx-accordion-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 220ms var(--tx-ease);
+  }
+  .tx-accordion-content[data-state="open"] { grid-template-rows: 1fr; }
+  .tx-accordion-clip { min-height: 0; overflow: hidden; }
+  .tx-accordion-body {
+    padding: 0 var(--_px) calc(var(--_py) + 2px);
+    font-size: var(--tx-fs-md);
+    line-height: var(--tx-lh);
+    color: var(--tx-fg-muted);
+    opacity: 0;
+    translate: 0 -4px;
+    transition: opacity 180ms var(--tx-ease), translate 220ms var(--tx-ease);
+  }
+  .tx-accordion-content[data-state="open"] .tx-accordion-body { opacity: 1; translate: 0 0; }
+  /* With an icon, the text lines up under the title, not under the icon. */
+  .tx-accordion-item:has(> .tx-accordion-heading .tx-accordion-icon) .tx-accordion-body { padding-inline-start: calc(var(--_px) + 44px); }
+  .tx-accordion-body > :first-child { margin-top: 0; }
+  .tx-accordion-body > :last-child { margin-bottom: 0; }
+
+  :root[data-tx-motion="off"] :is(.tx-accordion-content, .tx-accordion-body, .tx-accordion-chevron) { transition: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .tx-accordion-content, .tx-accordion-body, .tx-accordion-chevron { transition: none; }
+  }
+}

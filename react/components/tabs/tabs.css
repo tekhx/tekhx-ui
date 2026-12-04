@@ -1,0 +1,98 @@
+/* Tabs. "line": an underline on the active tab over a hairline. "pill": a segmented
+   control. The list scrolls sideways when it does not fit (phones), never the page. */
+@layer tx.components {
+  .tx-tabs { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .tx-tabs[data-orientation="vertical"] { flex-direction: row; align-items: flex-start; }
+
+  .tx-tabs-list {
+    display: flex;
+    align-items: stretch;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    font-family: var(--tx-font-sans);
+  }
+  .tx-tabs-list::-webkit-scrollbar { display: none; }
+  .tx-tabs-list[data-orientation="vertical"] { flex-direction: column; flex: none; overflow: visible; }
+
+  .tx-tabs-trigger {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex: none;
+    height: var(--tx-h-md);
+    padding: 0 12px;
+    font-size: var(--tx-fs-md);
+    font-weight: var(--tx-fw-medium);
+    letter-spacing: var(--tx-tracking-body);
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--tx-fg-muted);
+    cursor: pointer;
+    transition: color var(--tx-dur-fast) var(--tx-ease), background var(--tx-dur-fast) var(--tx-ease), box-shadow var(--tx-dur-fast) var(--tx-ease);
+  }
+  .tx-tabs-trigger:hover:not([data-disabled]) { color: var(--tx-fg); }
+  .tx-tabs-trigger[data-state="active"] { color: var(--tx-fg); }
+  .tx-tabs-trigger[data-disabled] { color: var(--tx-fg-disabled); cursor: not-allowed; }
+  .tx-tabs-trigger:focus-visible { outline-offset: -2px; border-radius: var(--tx-r-sm); }
+  .tx-tabs-icon { display: inline-grid; place-items: center; font-size: 16px; }
+
+  .tx-tabs-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: var(--tx-r-full);
+    background: var(--tx-neutral-subtle);
+    color: var(--tx-fg-muted);
+    font-size: var(--tx-fs-xs);
+    font-weight: var(--tx-fw-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+  .tx-tabs-trigger[data-state="active"] .tx-tabs-count { background: var(--tx-accent-subtle); color: var(--tx-accent-text); }
+
+  /* line */
+  .tx-tabs-list[data-variant="line"] { gap: 4px; box-shadow: inset 0 -1px 0 var(--tx-border); }
+  .tx-tabs-list[data-variant="line"] .tx-tabs-trigger { height: 40px; padding: 0 10px; }
+  .tx-tabs-list[data-variant="line"] .tx-tabs-trigger::after {
+    content: "";
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px 2px 0 0;
+    background: var(--tx-accent);
+    transform: scaleX(0);
+    transition: transform var(--tx-dur) var(--tx-ease);
+  }
+  .tx-tabs-list[data-variant="line"] .tx-tabs-trigger[data-state="active"]::after { transform: scaleX(1); }
+  .tx-tabs-list[data-variant="line"] .tx-tabs-trigger:focus-visible { outline-offset: -5px; }
+  .tx-tabs-list[data-variant="line"][data-orientation="vertical"] { gap: 2px; box-shadow: inset -1px 0 0 var(--tx-border); }
+  .tx-tabs-list[data-variant="line"][data-orientation="vertical"] .tx-tabs-trigger { justify-content: flex-start; height: 36px; padding: 0 16px 0 10px; }
+  .tx-tabs-list[data-variant="line"][data-orientation="vertical"] .tx-tabs-trigger::after { left: auto; top: 6px; bottom: 6px; right: 0; width: 2px; height: auto; transform: scaleY(0); }
+  .tx-tabs-list[data-variant="line"][data-orientation="vertical"] .tx-tabs-trigger[data-state="active"]::after { transform: scaleY(1); }
+
+  /* pill */
+  .tx-tabs-list[data-variant="pill"] {
+    align-self: flex-start;
+    gap: 2px;
+    padding: 3px;
+    border-radius: calc(var(--tx-r-sm) + 3px);
+    background: var(--tx-surface-3);
+  }
+  .tx-tabs-list[data-variant="pill"] .tx-tabs-trigger { height: 30px; padding: 0 12px; border-radius: var(--tx-r-sm); }
+  @media (pointer: coarse) { .tx-tabs-list[data-variant="pill"] .tx-tabs-trigger { height: 40px; } }
+  .tx-tabs-list[data-variant="pill"] .tx-tabs-trigger[data-state="active"] { background: var(--tx-surface); box-shadow: var(--tx-elev-1); }
+  [data-theme="dark"] .tx-tabs-list[data-variant="pill"] { background: var(--tx-surface-2); }
+  [data-theme="dark"] .tx-tabs-list[data-variant="pill"] .tx-tabs-trigger[data-state="active"] { background: var(--tx-surface-3); }
+  .tx-tabs-list[data-variant="pill"][data-orientation="vertical"] .tx-tabs-trigger { justify-content: flex-start; }
+
+  .tx-tabs-content { flex: 1 1 auto; min-width: 0; outline: none; font-size: var(--tx-fs-md); }
+  .tx-tabs-content:focus-visible { outline: var(--tx-focus-ring); outline-offset: var(--tx-focus-offset); border-radius: var(--tx-r-sm); }
+}

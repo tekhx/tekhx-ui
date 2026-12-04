@@ -1,0 +1,84 @@
+/* Tekhx UI — the HTML version's few extra rules, on top of tekhx.css (the React kit's stylesheet, unchanged).
+   Only what plain HTML needs and React does not: a native <dialog> as the modal's frame, `hidden` panels that
+   stay hidden, the print preview page. In its own layer after the kit's, so your own CSS still wins. */
+@layer tx.tokens, tx.base, tx.components, tx.look, tx.html;
+
+@layer tx.html {
+  /* `hidden` on a kit element always hides it (a kit rule that sets `display` would otherwise show it). */
+  :where([class^="tx-"], [class*=" tx-"])[hidden] { display: none !important; }
+
+  /* The page: tx-app (kit) gives ground, ink and type; this drops the browser's body margin. */
+  body.tx-app { margin: 0; min-height: 100dvh; }
+
+  /* A modal is a native <dialog> (top layer: above everything, the page behind it inert, Escape built in)
+     that holds the kit's own overlay, positioner and window. The dialog itself draws nothing. */
+  dialog.tx-modal {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    overflow: visible;
+  }
+  dialog.tx-modal:not([open]) { display: none; }
+  dialog.tx-modal::backdrop { background: transparent; }
+  /* The window takes pointer events; the empty positioner around it lets a press reach the overlay. */
+  dialog.tx-modal:focus { outline: none; }
+
+  /* Toasts show above an open modal: the region joins the top layer as a manual popover. The browser's own
+     popover box (centred, padded, opaque) is undone; the kit's corner placement stays. */
+  .tx-toaster[popover] { margin: 0; padding: 0; border: 0; background: transparent; color: inherit; overflow: visible; height: auto; }
+  .tx-toaster[popover][data-y="bottom"] { top: auto; }
+  .tx-toaster[popover][data-y="top"] { bottom: auto; }
+  .tx-toaster[popover][data-x="right"] { left: auto; }
+  .tx-toaster[popover]:is([data-x="left"], [data-x="center"]) { right: auto; }
+
+  /* ── Print preview pages (documents/…) ── */
+  body.tx-print-page { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: #2b2a2e; }
+  .tx-print-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    padding: 12px 20px;
+    background: var(--tx-surface);
+    color: var(--tx-fg);
+    border-bottom: 1px solid var(--tx-hairline);
+  }
+  .tx-print-bar-title { display: grid; gap: 2px; min-width: 0; }
+  .tx-print-bar-title h1 { margin: 0; font-size: var(--tx-fs-lg); font-weight: var(--tx-fw-semibold); letter-spacing: var(--tx-tracking-title); line-height: var(--tx-lh-tight); }
+  .tx-print-bar-title p { margin: 0; font-size: var(--tx-fs-sm); color: var(--tx-fg-muted); }
+  .tx-print-back { font-size: var(--tx-fs-xs); color: var(--tx-accent-text); text-decoration: none; }
+  .tx-print-back:hover { text-decoration: underline; }
+  .tx-print-bar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .tx-print-page .tx-print-viewer { flex: 1 1 auto; min-height: 0; }
+  @media (max-width: 640px) {
+    .tx-print-bar { padding: 10px 16px; }
+    .tx-print-designs { width: 100%; overflow-x: auto; }
+  }
+  @media print {
+    body.tx-print-page { display: block; height: auto; overflow: visible; background: #fff !important; }
+    .tx-print-page .tx-print-bar { display: none !important; }
+    .tx-print-page .tx-print-viewer { overflow: visible; background: none; }
+    .tx-print-page .tx-print-stage { padding: 0; zoom: 1 !important; }
+    .tx-print-page .tx-print-sheet { background: #fff; box-shadow: none; margin: 0; min-height: 0; }
+    .tx-print-page .tx-print-sheet * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .tx-print-page .tx-doc[data-running] { padding-top: 0; }
+    .tx-print-page .tx-doc[data-running]::before { content: ""; display: block; flex: none; height: var(--tx-doc-run-pad); }
+  }
+
+  /* The documents index. */
+  body.tx-print-index main { max-width: 880px; margin: 0 auto; padding: 40px 20px; }
+  body.tx-print-index h1 { font-size: var(--tx-fs-2xl); letter-spacing: var(--tx-tracking-title); margin: 0 0 8px; }
+  body.tx-print-index p { color: var(--tx-fg-muted); margin: 0 0 24px; }
+  body.tx-print-index ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  body.tx-print-index ul .tx-button { width: 100%; justify-content: flex-start; }
+}

@@ -1,0 +1,93 @@
+/* Tekhx Sans — the kit's typeface (SIL OFL 1.1, derived from Inter; see fonts/FONTLOG.txt).
+   One variable file per style carries every weight (300–800) and optical size (14–32): text sizes
+   get open spacing, headings tighten on their own — no extra files, no faux bold.
+
+   No flicker, no shift: "Tekhx Sans Fallback" is the visitor's Arial (or its metric twin Liberation
+   Sans on Linux) resized and given Tekhx Sans's ascent/descent, so a line of fallback text takes the
+   same width and height as the real face. `font-display: swap` then only changes the letter shapes,
+   never the layout. Preload the roman file in your HTML head to skip even that. */
+
+@font-face {
+  font-family: "Tekhx Sans";
+  src: url("../fonts/TekhxSans.woff2") format("woff2-variations"), url("../fonts/TekhxSans.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Tekhx Sans";
+  src: url("../fonts/TekhxSans-Italic.woff2") format("woff2-variations"), url("../fonts/TekhxSans-Italic.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: italic;
+  font-display: swap;
+}
+/* Newsreader — the print serif (SIL OFL 1.1, by Production Type; see fonts/Newsreader-FONTLOG.txt). Read
+   through --tx-doc-serif by the documents kit: the Executive design and the serif touches of the others.
+   Variable wght 200–800 + opsz 6–72, so headings get fine contrast and small print stays sturdy. Named
+   "Tekhx Newsreader" so it never merges with a Newsreader the app loads itself. Prints wait for it
+   (lib/print.ts lays the document out, then awaits document.fonts.ready before window.print()). */
+@font-face {
+  font-family: "Tekhx Newsreader";
+  src: url("../fonts/Newsreader.woff2") format("woff2-variations"), url("../fonts/Newsreader.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Tekhx Newsreader";
+  src: url("../fonts/Newsreader-Italic.woff2") format("woff2-variations"), url("../fonts/Newsreader-Italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Metric match against Arial (widths: six UI strings at 12–30px, measured unhinted — macOS, Windows at
+   125 %+, Linux hintslight — and with full hinting). Tekhx Sans's optical size (opsz 14–32) tightens
+   its spacing as text grows, which one size-adjust cannot follow, so each face is set to keep body
+   sizes (12–16px) within 2 % and splits the rest: unhinted, 400 runs −2.0 … +5.9 % (30px), 500
+   −1.9 … +5.1 %, 600 −1.9 … +4.4 %, 700 −1.9 … +3.5 %. Full hinting rounds Arial's advances to
+   whole pixels, so there small sizes step ±4 % whatever the adjust. Four faces — 300–400 and 500 on
+   Arial, 600 and 700–800 on Arial Bold (the bold faces stop the browser faux-bolding Arial Regular,
+   which would run 10 % wide). Each carries Tekhx Sans's box (ascent 1984/2048, descent 494/2048 of
+   the em, divided by its size-adjust and nudged up a hair so rounding lands like the real face; line
+   gap 0): line heights are identical at 10–48px, every weight. */
+@font-face {
+  font-family: "Tekhx Sans Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans-Regular");
+  font-weight: 300 400;
+  font-style: normal;
+  size-adjust: 105%;
+  ascent-override: 92.32%;
+  descent-override: 22.973%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Tekhx Sans Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans-Regular");
+  font-weight: 500;
+  font-style: normal;
+  size-adjust: 106.25%;
+  ascent-override: 91.177%;
+  descent-override: 22.703%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Tekhx Sans Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold");
+  font-weight: 600;
+  font-style: normal;
+  size-adjust: 101%;
+  ascent-override: 95.917%;
+  descent-override: 23.883%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Tekhx Sans Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold");
+  font-weight: 700 800;
+  font-style: normal;
+  size-adjust: 102%;
+  ascent-override: 94.976%;
+  descent-override: 23.649%;
+  line-gap-override: 0%;
+}

@@ -1,0 +1,107 @@
+/* RadioGroup. Real <input type="radio"> elements (.tx-radio-input) lie invisible
+   over the drawn dots. Restyle with [data-state="checked"|"unchecked"],
+   [data-variant="default"|"card"], [data-size], [data-invalid], [data-disabled]
+   on each .tx-radio, and [data-orientation] on the group. */
+@layer tx.components {
+  .tx-radio-group { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .tx-radio-group[data-orientation="horizontal"] { flex-direction: row; flex-wrap: wrap; gap: 10px 20px; }
+  .tx-radio-group[data-size="sm"] { gap: 8px; }
+  .tx-radio-group[data-size="sm"][data-orientation="horizontal"] { gap: 8px 16px; }
+
+  /* Cards: equal-height tiles; side by side they share one row height. */
+  .tx-radio-group[data-variant="card"] { display: grid; gap: 10px; }
+  .tx-radio-group[data-variant="card"][data-orientation="horizontal"] { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); grid-auto-rows: 1fr; }
+
+  .tx-radio {
+    --_s: 16px;
+    --_lh: 20px;
+    position: relative;
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    color: var(--tx-fg);
+    font-size: var(--tx-fs-md);
+    line-height: var(--_lh);
+    cursor: pointer;
+  }
+  .tx-radio[data-size="sm"] { --_s: 14px; --_lh: 18px; font-size: var(--tx-fs-sm); gap: 6px; }
+
+  .tx-radio-box {
+    position: relative;
+    flex: none;
+    width: var(--_s);
+    height: var(--_s);
+    margin-top: calc((var(--_lh) - var(--_s)) / 2);
+  }
+  .tx-radio-input {
+    position: absolute;
+    inset: -4px;
+    width: calc(100% + 8px);
+    height: calc(100% + 8px);
+    margin: 0;
+    opacity: 0;
+    z-index: 1;
+    cursor: pointer;
+  }
+  .tx-radio-input:disabled { cursor: not-allowed; }
+
+  .tx-radio-control {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: var(--tx-control);
+    border: 1px solid var(--tx-control-border);
+    border-radius: 50%;
+    box-shadow: var(--tx-elev-1);
+    transition: background-color var(--tx-dur-fast) var(--tx-ease), border-color var(--tx-dur-fast) var(--tx-ease);
+  }
+  .tx-radio-control::after {
+    content: "";
+    width: 40%;
+    height: 40%;
+    border-radius: 50%;
+    background: var(--tx-accent-fg);
+    transform: scale(0);
+    transition: transform var(--tx-dur-spring-gentle, var(--tx-dur)) var(--tx-spring-gentle, var(--tx-ease));
+  }
+  .tx-radio-input:hover:not(:disabled) + .tx-radio-control { border-color: var(--tx-accent); }
+  .tx-radio-input:checked + .tx-radio-control { background: var(--tx-accent); border-color: var(--tx-accent); }
+  .tx-radio-input:checked + .tx-radio-control::after { transform: scale(1); }
+  .tx-radio-input:focus-visible + .tx-radio-control { outline: var(--tx-focus-ring); outline-offset: var(--tx-focus-offset); }
+
+  .tx-radio[data-invalid] .tx-radio-control { border-color: var(--tx-danger); }
+
+  .tx-radio[data-disabled] { cursor: not-allowed; color: var(--tx-fg-disabled); }
+  .tx-radio-input:disabled + .tx-radio-control { background: var(--tx-surface-3); border-color: var(--tx-border); box-shadow: none; }
+  .tx-radio-input:disabled:checked + .tx-radio-control { background: var(--tx-border-strong); border-color: var(--tx-border-strong); }
+  .tx-radio-input:disabled:checked + .tx-radio-control::after { background: var(--tx-surface); }
+
+  .tx-radio-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
+  .tx-radio-description { color: var(--tx-fg-subtle); font-size: var(--tx-fs-sm); line-height: var(--tx-lh-tight); }
+  .tx-radio[data-size="sm"] .tx-radio-description { font-size: var(--tx-fs-xs); }
+  .tx-radio[data-disabled] .tx-radio-description { color: var(--tx-fg-disabled); }
+  .tx-radio-aside { flex: none; margin-left: auto; color: var(--tx-fg-muted); font-size: var(--tx-fs-sm); }
+
+  /* Card variant */
+  .tx-radio[data-variant="card"] {
+    display: flex;
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--tx-surface);
+    border: 1px solid var(--tx-border);
+    border-radius: var(--tx-r-md);
+    box-shadow: var(--tx-elev-1);
+    transition: border-color var(--tx-dur-fast) var(--tx-ease), background-color var(--tx-dur-fast) var(--tx-ease), box-shadow var(--tx-dur-fast) var(--tx-ease);
+  }
+  .tx-radio[data-variant="card"][data-size="sm"] { padding: 10px 12px; }
+  .tx-radio[data-variant="card"]:hover:not([data-disabled]) { border-color: var(--tx-border-strong); }
+  .tx-radio[data-variant="card"][data-state="checked"] { background: var(--tx-accent-subtle); border-color: var(--tx-accent); box-shadow: inset 0 0 0 1px var(--tx-accent); }
+  .tx-radio[data-variant="card"] .tx-radio-label { font-weight: var(--tx-fw-medium); }
+  .tx-radio[data-variant="card"][data-invalid] { border-color: var(--tx-danger); }
+  .tx-radio[data-variant="card"][data-disabled] { background: var(--tx-surface-2); box-shadow: none; }
+  /* In a card the whole tile shows keyboard focus, not just the dot. */
+  .tx-radio[data-variant="card"]:has(.tx-radio-input:focus-visible) { outline: var(--tx-focus-ring); outline-offset: var(--tx-focus-offset); }
+  .tx-radio[data-variant="card"] .tx-radio-input:focus-visible + .tx-radio-control { outline: none; }
+}

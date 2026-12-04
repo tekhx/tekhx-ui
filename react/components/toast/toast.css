@@ -1,0 +1,112 @@
+/* Toast. A stack in one corner: the newest in front, up to three peeking behind,
+   spread out on hover or focus. Each toast moves by --_ty (its place in the stack),
+   --_dx (a swipe) and --_scale; the Toaster sets them. */
+@layer tx.components {
+  .tx-toaster {
+    position: fixed;
+    z-index: var(--tx-z-toast);
+    width: min(380px, calc(100vw - var(--_offset) * 2));
+    outline: none;
+    font-family: var(--tx-font-sans);
+  }
+  /* Toasts rise above a fixed footer and a sticky Save / Cancel bar, never over their buttons. */
+  .tx-toaster[data-y="bottom"] { bottom: calc(var(--_offset) + var(--tx-shell-footer-h, 0px)); }
+  :root:has(.tx-form-actions[data-sticky]) .tx-toaster[data-y="bottom"] { bottom: calc(var(--_offset) + var(--tx-shell-footer-h, 0px) + 64px); }
+  .tx-toaster[data-y="top"] { top: var(--_offset); }
+  .tx-toaster[data-x="right"] { right: var(--_offset); }
+  .tx-toaster[data-x="left"] { left: var(--_offset); }
+  .tx-toaster[data-x="center"] { left: 50%; translate: -50% 0; }
+
+  .tx-toaster-list { position: relative; transition: height var(--tx-dur) var(--tx-ease); }
+  /* Keep the hover alive across the gaps between spread-out toasts. */
+  .tx-toaster[data-expanded] .tx-toaster-list::after { content: ""; position: absolute; inset: -12px 0; }
+
+  .tx-toast {
+    position: absolute;
+    left: 0;
+    right: 0;
+    overflow: hidden;
+    --tx-fg-subtle: var(--tx-frost-fg-subtle);
+    background: var(--tx-frost-overlay);
+    -webkit-backdrop-filter: var(--tx-frost-filter);
+    backdrop-filter: var(--tx-frost-filter);
+    color: var(--tx-fg);
+    border: 0.5px solid var(--tx-float-edge);
+    border-radius: var(--tx-r-md);
+    box-shadow: var(--tx-elev-float);
+    opacity: 0;
+    transform: translate3d(var(--_dx), var(--_ty), 0) scale(var(--_scale));
+    transition:
+      transform var(--tx-dur) var(--tx-ease),
+      opacity var(--tx-dur) var(--tx-ease),
+      height var(--tx-dur) var(--tx-ease);
+    touch-action: pan-y;
+    outline: none;
+  }
+  .tx-toaster[data-y="bottom"] .tx-toast { bottom: 0; transform-origin: 50% 100%; }
+  .tx-toaster[data-y="top"] .tx-toast { top: 0; transform-origin: 50% 0; }
+  .tx-toast[data-mounted] { opacity: 1; }
+  .tx-toast[data-hidden] { opacity: 0; pointer-events: none; }
+  .tx-toast[data-swiping] { transition: none; }
+  .tx-toast[data-state="closed"] { opacity: 0; pointer-events: none; }
+  .tx-toast[data-state="closed"]:not([data-swiped]) { transform: translate3d(0, var(--_ty), 0) scale(calc(var(--_scale) * 0.96)); }
+  .tx-toast[data-swiped] { transform: translate3d(calc(var(--_dx) * 2), var(--_ty), 0); }
+  .tx-toast:focus-visible { outline: var(--tx-focus-ring); outline-offset: var(--tx-focus-offset); }
+
+  .tx-toast-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 12px 12px 14px;
+    transition: opacity var(--tx-dur) var(--tx-ease);
+  }
+  /* Collapsed, the toasts behind the front one show as blank edges. */
+  .tx-toaster:not([data-expanded]) .tx-toast:not([data-front]) .tx-toast-body { opacity: 0; }
+
+  .tx-toast-icon { display: inline-grid; place-items: center; flex: none; height: 20px; font-size: 18px; color: var(--tx-fg-muted); }
+  .tx-toast[data-type="success"] .tx-toast-icon { color: var(--tx-success); }
+  .tx-toast[data-type="error"] .tx-toast-icon { color: var(--tx-danger); }
+  .tx-toast[data-type="warning"] .tx-toast-icon { color: var(--tx-warning); }
+  .tx-toast[data-type="info"] .tx-toast-icon { color: var(--tx-info); }
+  .tx-toast-spinner { animation: tx-toast-spin 0.8s linear infinite; }
+
+  .tx-toast-text { flex: 1 1 auto; min-width: 0; padding-top: 1px; }
+  .tx-toast-title { font-size: var(--tx-fs-md); font-weight: var(--tx-fw-medium); line-height: var(--tx-lh-tight); overflow-wrap: anywhere; }
+  .tx-toast-description { margin-top: 3px; font-size: var(--tx-fs-sm); line-height: 1.4; color: var(--tx-fg-muted); overflow-wrap: anywhere; }
+
+  .tx-toast-action {
+    flex: none;
+    align-self: center;
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid var(--tx-border);
+    border-radius: var(--tx-r-sm);
+    background: var(--tx-control);
+    color: var(--tx-fg);
+    font-size: var(--tx-fs-sm);
+    font-weight: var(--tx-fw-medium);
+    cursor: pointer;
+    transition: background var(--tx-dur-fast) var(--tx-ease), border-color var(--tx-dur-fast) var(--tx-ease);
+  }
+  .tx-toast-action:hover { background: var(--tx-surface-3); border-color: var(--tx-border-strong); }
+
+  .tx-toast-close {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin: -2px -4px 0 -2px;
+    border-radius: var(--tx-r-sm);
+    color: var(--tx-fg-subtle);
+    cursor: pointer;
+  }
+  .tx-toast-close:hover { background: var(--tx-surface-3); color: var(--tx-fg); }
+
+  @keyframes tx-toast-spin { to { rotate: 360deg; } }
+  @media (prefers-reduced-motion: reduce) {
+    .tx-toast-spinner { animation-duration: 2s; }
+  }
+  /* Notifications are about the screen, never the paper. */
+  @media print { .tx-toaster { display: none; } }
+}

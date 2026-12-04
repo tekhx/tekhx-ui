@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.tekhx/tekhx-ui",
+  "title": "Tekhx UI",
+  "description": "Search, read and add Tekhx UI React components (tables, forms, printable documents) to your app.",
+  "websiteUrl": "https://ui.tekhx.com/docs/",
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "tekhx-ui-mcp",
+      "version": "0.1.1",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}

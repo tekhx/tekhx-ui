@@ -1,0 +1,126 @@
+/* Button, IconButton, ButtonGroup.
+   Restyle per state with the data attributes: [data-variant], [data-tone],
+   [data-size], [data-loading], [data-disabled]. */
+@layer tx.components {
+  .tx-button {
+    /* Tone inputs, set per [data-tone] below. */
+    --_c: var(--tx-accent);
+    --_c-hover: var(--tx-accent-hover);
+    --_c-fg: var(--tx-accent-fg);
+    --_c-subtle: var(--tx-accent-subtle);
+    --_c-text: var(--tx-accent-text);
+    --_c-border: var(--tx-accent-border);
+
+    --_h: var(--tx-h-md);
+    --_px: 14px;
+    --_fs: var(--tx-fs-md);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: var(--_h);
+    min-width: var(--_h);
+    padding: 0 var(--_px);
+    border: 1px solid transparent;
+    border-radius: var(--tx-r-sm);
+    font-family: inherit;
+    font-size: var(--_fs);
+    font-weight: var(--tx-fw-medium);
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    user-select: none;
+    cursor: pointer;
+    transition: background-color var(--tx-dur-fast) var(--tx-ease), border-color var(--tx-dur-fast) var(--tx-ease), color var(--tx-dur-fast) var(--tx-ease), box-shadow var(--tx-dur-fast) var(--tx-ease);
+  }
+  .tx-button:focus-visible { outline: var(--tx-focus-ring); outline-offset: var(--tx-focus-offset); }
+  .tx-button[data-size="sm"] { --_h: var(--tx-h-sm); --_px: 10px; --_fs: var(--tx-fs-sm); gap: 6px; }
+  .tx-button[data-size="lg"] { --_h: var(--tx-h-lg); --_px: 18px; --_fs: var(--tx-fs-md); }
+  .tx-button-full { display: flex; width: 100%; }
+  .tx-button-label { overflow: hidden; text-overflow: ellipsis; }
+  .tx-button-icon { display: inline-flex; flex: none; font-size: 16px; }
+  .tx-button[data-size="sm"] .tx-button-icon { font-size: 14px; }
+  .tx-button-icon > svg { display: block; }
+
+  /* Tones */
+  .tx-button[data-tone="neutral"] {
+    --_c: var(--tx-neutral-solid); --_c-hover: var(--tx-neutral-solid-hover); --_c-fg: var(--tx-neutral-solid-fg);
+    --_c-subtle: var(--tx-surface-3); --_c-text: var(--tx-fg); --_c-border: var(--tx-border-strong);
+  }
+  .tx-button:is([data-tone="info"], [data-tone="success"], [data-tone="warning"], [data-tone="danger"]) {
+    --_c-hover: color-mix(in srgb, var(--_c) 86%, #000);
+    --_c-border: color-mix(in srgb, var(--_c) 45%, var(--tx-border));
+  }
+  .tx-button[data-tone="info"]    { --_c-fg: var(--tx-info-fg); --_c: var(--tx-info);    --_c-subtle: var(--tx-info-subtle);    --_c-text: var(--tx-info-text); }
+  .tx-button[data-tone="success"] { --_c-fg: var(--tx-success-fg); --_c: var(--tx-success); --_c-subtle: var(--tx-success-subtle); --_c-text: var(--tx-success-text); }
+  .tx-button[data-tone="warning"] { --_c-fg: var(--tx-warning-fg); --_c: var(--tx-warning); --_c-subtle: var(--tx-warning-subtle); --_c-text: var(--tx-warning-text); }
+  .tx-button[data-tone="danger"]  { --_c-fg: var(--tx-danger-fg); --_c: var(--tx-danger);  --_c-subtle: var(--tx-danger-subtle);  --_c-text: var(--tx-danger-text); }
+
+  /* Variants */
+  .tx-button[data-variant="solid"] { background: var(--_c); color: var(--_c-fg); box-shadow: var(--tx-elev-1); }
+  .tx-button[data-variant="solid"]:hover:not([data-disabled]) { background: var(--_c-hover); }
+
+  .tx-button[data-variant="soft"] { background: var(--_c-subtle); color: var(--_c-text); }
+  .tx-button[data-variant="soft"]:hover:not([data-disabled]) { background: color-mix(in srgb, var(--_c-subtle) 80%, var(--_c)); }
+
+  .tx-button[data-variant="outline"] { background: var(--tx-control); color: var(--_c-text); border-color: var(--_c-border); box-shadow: var(--tx-elev-1); }
+  .tx-button[data-variant="outline"][data-tone="neutral"] { border-color: var(--tx-border); }
+  .tx-button[data-variant="outline"]:hover:not([data-disabled]) { background: var(--tx-control-hover); border-color: var(--tx-border-strong); }
+  .tx-button[data-variant="outline"]:not([data-tone="neutral"]):hover:not([data-disabled]) { background: var(--_c-subtle); border-color: var(--_c-border); }
+
+  .tx-button[data-variant="ghost"] { background: transparent; color: var(--_c-text); }
+  .tx-button[data-variant="ghost"][data-tone="neutral"] { color: var(--tx-fg-muted); }
+  .tx-button[data-variant="ghost"]:hover:not([data-disabled]) { background: var(--_c-subtle); color: var(--_c-text); }
+  .tx-button[data-variant="ghost"][data-tone="neutral"]:hover:not([data-disabled]) { color: var(--tx-fg); }
+
+  .tx-button[data-variant="link"] { height: auto; min-width: 0; padding: 0; background: none; color: var(--_c-text); border-radius: 2px; }
+  .tx-button[data-variant="link"][data-tone="neutral"] { color: var(--tx-fg); }
+  .tx-button[data-variant="link"]:hover:not([data-disabled]) { text-decoration: underline; text-underline-offset: 3px; }
+
+  .tx-button:active:not([data-disabled]):not([data-variant="link"]) { transform: translateY(0.5px); }
+
+  /* States */
+  .tx-button[data-disabled] { cursor: not-allowed; opacity: 0.55; box-shadow: none; }
+  .tx-button[data-loading] { cursor: progress; opacity: 1; }
+  .tx-button[data-loading][data-variant="solid"] { background: var(--_c); }
+  .tx-button-spinner { flex: none; font-size: 16px; animation: tx-button-spin 0.7s linear infinite; }
+  @keyframes tx-button-spin { to { transform: rotate(360deg); } }
+
+  /* IconButton */
+  .tx-icon-button { width: var(--_h); padding: 0; }
+  .tx-icon-button .tx-button-label { display: inline-flex; font-size: 16px; overflow: visible; }
+  .tx-icon-button[data-size="lg"] .tx-button-label { font-size: 18px; }
+  .tx-icon-button .tx-button-label > svg { display: block; }
+  /* Count badge: pinned to the ICON's top-right corner (not the button's), small enough that the icon stays
+     readable — it overlaps only the corner, and a ring in the bar's colour cuts it cleanly out of the glyph. */
+  .tx-icon-badge-anchor { position: relative; display: inline-flex; }
+  .tx-icon-badge-anchor > svg { display: block; }
+  .tx-icon-badge {
+    position: absolute; top: -7px; left: calc(100% - 5px);
+    min-width: 13px; height: 13px; padding: 0 3px; border-radius: 999px; box-sizing: border-box;
+    background: var(--tx-count-bg); color: var(--tx-count-fg);
+    font: 700 9px/13px var(--tx-font-sans); letter-spacing: -0.01em; text-align: center; font-variant-numeric: tabular-nums;
+    box-shadow: 0 0 0 1.5px var(--tx-icon-badge-ring, var(--tx-bg)); /* set --tx-icon-badge-ring to the bar's colour */
+    pointer-events: none;
+  }
+  .tx-icon-badge[data-wide] { left: calc(100% - 7px); }
+  .tx-icon-badge[data-dot] { top: -2px; left: calc(100% - 5px); min-width: 0; width: 8px; height: 8px; padding: 0; }
+  .tx-icon-badge[data-tone="accent"] { background: var(--tx-accent); color: var(--tx-accent-fg); }
+  .tx-icon-badge[data-tone="warning"] { background: var(--tx-warning); color: #1b1300; }
+  .tx-icon-badge[data-tone="success"] { background: var(--tx-success); }
+  .tx-icon-badge[data-tone="neutral"] { background: var(--tx-fg-muted); color: var(--tx-surface); }
+
+  /* ButtonGroup */
+  .tx-button-group { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+  .tx-button-group[data-orientation="vertical"] { flex-direction: column; align-items: stretch; }
+  .tx-button-group[data-attached] { gap: 0; flex-wrap: nowrap; }
+  .tx-button-group[data-attached] > .tx-button { box-shadow: none; }
+  .tx-button-group[data-attached] > .tx-button:focus-visible { z-index: 1; }
+  .tx-button-group[data-attached][data-orientation="horizontal"] > .tx-button:not(:first-child) { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: -1px; }
+  .tx-button-group[data-attached][data-orientation="horizontal"] > .tx-button:not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  .tx-button-group[data-attached][data-orientation="horizontal"] > .tx-button[data-variant="solid"]:not(:first-child) { margin-left: 0; border-left-color: color-mix(in srgb, var(--_c-fg) 22%, transparent); }
+  .tx-button-group[data-attached][data-orientation="vertical"] > .tx-button:not(:first-child) { border-top-left-radius: 0; border-top-right-radius: 0; margin-top: -1px; }
+  .tx-button-group[data-attached][data-orientation="vertical"] > .tx-button:not(:last-child) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+}

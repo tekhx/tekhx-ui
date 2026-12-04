@@ -1,0 +1,126 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   Tekhx UI — base
+   ══════════════════════════════════════════════════════════════════════════
+   A reset SCOPED to kit elements (any element whose class starts with
+   `tx-`) — never the buyer's page, never what the buyer puts inside a kit part. Zero specificity
+   (`:where`) in the lowest kit layer, so every kit rule and every rule of the
+   buyer's own (unlayered) CSS wins over it. */
+
+@layer tx.tokens, tx.base, tx.components;
+
+@layer tx.base {
+  /* Kit elements only — never their contents. What you put inside a Dialog or a
+     Card keeps your own styles, including Tailwind utilities in any layer order. */
+  :where([class^="tx-"], [class*=" tx-"]),
+  :where([class^="tx-"], [class*=" tx-"])::before,
+  :where([class^="tx-"], [class*=" tx-"])::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  :where(button, input, select, textarea):where([class^="tx-"], [class*=" tx-"]) {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    background: transparent;
+  }
+  :where(ul, ol):where([class^="tx-"], [class*=" tx-"]) { list-style: none; }
+  :where(a):where([class^="tx-"], [class*=" tx-"]) { color: inherit; text-decoration: inherit; }
+  :where(button, [role="button"]):where([class^="tx-"], [class*=" tx-"]) { cursor: pointer; }
+  :where(:disabled):where([class^="tx-"], [class*=" tx-"]) { cursor: not-allowed; }
+
+  /* One focus ring for the whole kit: keyboard focus only — a soft accent halo. */
+  :where([class^="tx-"], [class*=" tx-"]):focus { outline: none; }
+  :where([class^="tx-"], [class*=" tx-"]):focus-visible {
+    outline: var(--tx-focus-ring);
+    outline-offset: var(--tx-focus-offset);
+  }
+
+  /* Floating panels grow out of their trigger: --tx-origin is the corner or edge
+     nearest it, from the side they opened on ([data-side]) and how they line up
+     with it ([data-align]). Menus, popovers, hover cards, selects and tooltips use it. */
+  :where([class^="tx-"], [class*=" tx-"])[data-side] { --_ox: left; --_oy: top; --tx-origin: var(--_ox) var(--_oy); }
+  :where([class^="tx-"], [class*=" tx-"])[data-side="top"] { --_oy: bottom; }
+  :where([class^="tx-"], [class*=" tx-"]):is([data-side="top"], [data-side="bottom"])[data-align="center"] { --_ox: center; }
+  :where([class^="tx-"], [class*=" tx-"]):is([data-side="top"], [data-side="bottom"])[data-align="end"] { --_ox: right; }
+  :where([class^="tx-"], [class*=" tx-"])[data-side="left"] { --_ox: right; }
+  :where([class^="tx-"], [class*=" tx-"]):is([data-side="left"], [data-side="right"])[data-align="center"] { --_oy: center; }
+  :where([class^="tx-"], [class*=" tx-"]):is([data-side="left"], [data-side="right"])[data-align="end"] { --_oy: bottom; }
+
+  /* Opt-in page defaults: put `tx-app` on <body> to give the page the kit's
+     ground, ink and type. */
+  .tx-app {
+    background: var(--tx-bg);
+    color: var(--tx-fg);
+    font: var(--tx-fs-md) / var(--tx-lh) var(--tx-font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-optical-sizing: auto;
+  }
+
+  /* ── Scrollbars ─────────────────────────────────────────────────────────
+     Thin pills on a clear track, on every kit scroller and — under an
+     AliveProvider (`data-tx-scrollbars` on <html> or its scope) — on the page
+     and everything in it. The provider hides VERTICAL bars by default
+     ("auto"): the wheel, touch and keys still scroll, and no gutter is left.
+     HORIZONTAL bars always show, since sideways scrolling is hard without them.
+     The nearest provider wins through an inherited property, so a scoped
+     region can differ from the page.
+
+     Chromium and Safari: the ::-webkit-scrollbar parts, which can size the two
+     axes apart (vertical width 0, horizontal kept). `scrollbar-width` /
+     `scrollbar-color` are left unset there on purpose: Chromium ignores the
+     ::-webkit parts on any element that has them. Firefox has only those two
+     properties, and `scrollbar-width: none` would hide the horizontal bar too —
+     so Firefox gets thin, tinted bars on both axes in either setting. */
+  [data-tx-scrollbars="auto"] { --tx-scroll-v: 0px; }
+  [data-tx-scrollbars="always"] { --tx-scroll-v: var(--tx-scroll-size); }
+
+  @supports selector(::-webkit-scrollbar) {
+    :where([class^="tx-"], [class*=" tx-"], [data-tx-scrollbars], [data-tx-scrollbars] *)::-webkit-scrollbar {
+      width: var(--tx-scroll-v, var(--tx-scroll-size));
+      height: var(--tx-scroll-size);
+      background: transparent;
+    }
+    :where([class^="tx-"], [class*=" tx-"], [data-tx-scrollbars], [data-tx-scrollbars] *)::-webkit-scrollbar-track,
+    :where([class^="tx-"], [class*=" tx-"], [data-tx-scrollbars], [data-tx-scrollbars] *)::-webkit-scrollbar-corner { background: transparent; }
+    :where([class^="tx-"], [class*=" tx-"], [data-tx-scrollbars], [data-tx-scrollbars] *)::-webkit-scrollbar-thumb {
+      background-color: var(--tx-scroll-thumb);
+      background-clip: padding-box;
+      border: var(--tx-scroll-inset) solid transparent;
+      border-radius: var(--tx-r-full);
+      min-height: 32px;
+      min-width: 32px;
+    }
+    :where([class^="tx-"], [class*=" tx-"], [data-tx-scrollbars], [data-tx-scrollbars] *)::-webkit-scrollbar-thumb:hover { background-color: var(--tx-scroll-thumb-hover); }
+    :where([class^="tx-"], [class*=" tx-"], [data-tx-scrollbars], [data-tx-scrollbars] *)::-webkit-scrollbar-thumb:active { background-color: var(--tx-scroll-thumb-active); }
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    :where([class^="tx-"], [class*=" tx-"], [data-tx-scrollbars], [data-tx-scrollbars] *) {
+      scrollbar-width: thin;
+      scrollbar-color: var(--tx-scroll-thumb) transparent;
+    }
+  }
+
+  .tx-visually-hidden {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap; margin: -1px;
+  }
+
+  /* Touch: the small in-line controls (a clear ×, a copy button, a sort heading, a crumb) keep their size
+     on screen but answer a finger over a 40px area — an invisible margin around them takes the tap.
+     Add `.tx-hit` to your own small controls for the same. */
+  @media (pointer: coarse) {
+    :where(.tx-hit, .tx-tag-remove, .tx-date-clear, .tx-select-clear, .tx-dt-search-clear, .tx-dl-copy, .tx-chat-reaction,
+      .tx-composer-icon, .tx-pm-toggle, .tx-error-ref-copy, .tx-chart-table-toggle, .tx-activity-filter, .tx-dt-sort,
+      .tx-breadcrumbs-link, .tx-breadcrumbs-ellipsis, .tx-record-back, .tx-segmented-item,
+      .tx-dt-edit-pencil, .tx-pm-fine-btn, .tx-org-pct, .tx-org-toggle, .tx-ecal-more, .tx-kanban-add, .tx-dl-link, .tx-field-aside a, .tx-range-trigger, .tx-shortcut) { position: relative; }
+    :where(.tx-hit, .tx-tag-remove, .tx-date-clear, .tx-select-clear, .tx-dt-search-clear, .tx-dl-copy, .tx-chat-reaction,
+      .tx-composer-icon, .tx-pm-toggle, .tx-error-ref-copy, .tx-chart-table-toggle, .tx-activity-filter, .tx-dt-sort,
+      .tx-breadcrumbs-link, .tx-breadcrumbs-ellipsis, .tx-record-back, .tx-segmented-item,
+      .tx-dt-edit-pencil, .tx-pm-fine-btn, .tx-org-pct, .tx-org-toggle, .tx-ecal-more, .tx-kanban-add, .tx-dl-link, .tx-field-aside a, .tx-range-trigger, .tx-shortcut)::after {
+      content: ""; position: absolute; inset: min(0px, calc((100% - 44px) / 2)); /* grows to 40px and more (44 less any border), never shrinks */
+    }
+  }
+}

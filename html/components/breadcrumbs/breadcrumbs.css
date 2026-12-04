@@ -1,0 +1,46 @@
+/* Breadcrumbs. Links are .tx-breadcrumbs-link, the page is .tx-breadcrumbs-current,
+   the collapse button is .tx-breadcrumbs-ellipsis. --tx-breadcrumbs-max caps a label's width. */
+@layer tx.components {
+  .tx-breadcrumbs { min-width: 0; font-size: var(--tx-fs-sm); line-height: var(--tx-lh-tight); }
+  /* One line, always: when the bar runs out of room the crumbs before the page are cut with "…" first,
+     and the current page last. */
+  .tx-breadcrumbs-list { display: flex; flex-wrap: nowrap; align-items: center; min-width: 0; margin: 0; padding: 0; list-style: none; }
+  .tx-breadcrumbs-item { display: inline-flex; align-items: center; flex: 0 1 auto; min-width: 0; max-width: 100%; }
+  .tx-breadcrumbs-item:last-child { flex-shrink: 0.2; }
+  .tx-breadcrumbs-item:first-child:not(:last-child) { flex-shrink: 0.5; }
+  .tx-breadcrumbs-separator { display: inline-flex; flex: none; margin: 0 6px; color: var(--tx-fg-subtle); }
+  .tx-breadcrumbs-separator > svg { display: block; }
+
+  .tx-breadcrumbs-link,
+  .tx-breadcrumbs-current,
+  .tx-breadcrumbs-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    max-width: var(--tx-breadcrumbs-max, 220px);
+    padding: 2px 4px;
+    margin: 0 -4px;
+    border-radius: 4px;
+  }
+  .tx-breadcrumbs-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .tx-breadcrumbs-icon { display: inline-flex; flex: none; font-size: 14px; }
+  .tx-breadcrumbs-icon > svg { display: block; }
+
+  .tx-breadcrumbs-link { color: var(--tx-fg-muted); text-decoration: none; cursor: pointer; transition: color var(--tx-dur-fast) var(--tx-ease); }
+  .tx-breadcrumbs-link:hover { color: var(--tx-fg); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--tx-border-strong); }
+  .tx-breadcrumbs-text { color: var(--tx-fg-muted); }
+  .tx-breadcrumbs-current { color: var(--tx-fg); font-weight: var(--tx-fw-medium); }
+
+  .tx-breadcrumbs-ellipsis {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 22px;
+    border-radius: var(--tx-r-sm);
+    color: var(--tx-fg-muted);
+    transition: background-color var(--tx-dur-fast) var(--tx-ease), color var(--tx-dur-fast) var(--tx-ease);
+  }
+  .tx-breadcrumbs-ellipsis:hover { background: var(--tx-surface-3); color: var(--tx-fg); }
+  .tx-breadcrumbs-ellipsis > svg { display: block; }
+}

@@ -1,0 +1,154 @@
+/* Select. The trigger box is a .tx-input (input.css), so it shares Input's exact
+   face — height, border, radius, shadow, focus ring — and adds only its insides.
+   Box: [data-state="open"|"closed"], [data-placeholder], [data-size], [data-invalid],
+   [data-disabled]. List: .tx-select-content[data-side], options [data-active],
+   [data-selected], [data-disabled]. */
+@layer tx.components {
+  .tx-select { padding: 0; gap: 0; cursor: pointer; user-select: none; }
+  .tx-select[data-disabled] { cursor: not-allowed; }
+  .tx-select[data-state="open"] { border-color: var(--tx-accent); box-shadow: 0 0 0 3px var(--tx-ring-soft); background: var(--tx-control); }
+  .tx-select[data-invalid][data-state="open"] { border-color: var(--tx-danger); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tx-danger) 30%, transparent); }
+
+  .tx-select-trigger {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    height: 100%;
+    padding: 0 4px 0 var(--_px);
+    border-radius: inherit;
+    text-align: left;
+    color: inherit;
+    font-size: inherit;
+    cursor: inherit;
+  }
+  /* The ring is on the box (.tx-input:focus-within); the button draws none. */
+  .tx-select-trigger:focus-visible { outline: none; }
+  .tx-select-value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tx-select[data-placeholder] .tx-select-value { color: var(--tx-fg-subtle); }
+  .tx-select[data-disabled] .tx-select-value { color: var(--tx-fg-disabled); }
+
+  .tx-select-clear {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    color: var(--tx-fg-subtle);
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .tx-select-clear:hover { background: var(--tx-surface-3); color: var(--tx-fg); }
+  .tx-select-chevron {
+    flex: none;
+    display: inline-flex;
+    padding: 0 calc(var(--_px) - 2px) 0 4px;
+    color: var(--tx-fg-subtle);
+    font-size: 16px;
+    pointer-events: none;
+    transition: transform var(--tx-dur) var(--tx-ease);
+  }
+  .tx-select[data-size="sm"] .tx-select-chevron { font-size: 14px; }
+  .tx-select[data-state="open"] .tx-select-chevron > svg { transform: rotate(180deg); }
+  .tx-select-chevron > svg { transition: transform var(--tx-dur) var(--tx-ease); }
+
+  /* The list */
+  .tx-select-content {
+    position: fixed;
+    z-index: var(--tx-z-dropdown);
+    display: flex;
+    flex-direction: column;
+    min-width: 180px;
+    max-height: min(360px, var(--tx-select-room, 360px));
+    overflow: hidden;
+    --tx-fg-subtle: var(--tx-frost-fg-subtle);
+    background: var(--tx-frost-overlay);
+    -webkit-backdrop-filter: var(--tx-frost-filter);
+    backdrop-filter: var(--tx-frost-filter);
+    color: var(--tx-fg);
+    border: 0.5px solid var(--tx-float-edge);
+    border-radius: var(--tx-r-md);
+    box-shadow: var(--tx-elev-float);
+    font-size: var(--tx-fs-md);
+    animation: tx-select-in var(--tx-dur-fast) var(--tx-ease);
+    transform-origin: top center;
+  }
+  .tx-select-content[data-side="top"] { transform-origin: bottom center; animation-name: tx-select-in-up; }
+  /* Open over a modal Dialog, above its layer. */
+  .tx-select-content[data-state="closed"] { animation: tx-select-out var(--tx-dur-fast) var(--tx-ease) forwards; pointer-events: none; }
+  .tx-select-content[data-size="sm"] { font-size: var(--tx-fs-sm); }
+
+  .tx-select-search {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: var(--tx-h-md);
+    padding: 0 12px;
+    border-bottom: 1px solid color-mix(in srgb, var(--tx-fg) 10%, transparent);
+    color: var(--tx-fg-subtle);
+    font-size: 16px;
+  }
+  .tx-select-search-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--tx-fg);
+    font: inherit;
+    font-size: var(--tx-fs-md);
+  }
+  .tx-select-search-input::placeholder { color: var(--tx-fg-subtle); opacity: 1; }
+  .tx-select-search-input:focus-visible { outline: none; }
+
+  .tx-select-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 5px;
+    outline: none;
+    scroll-padding: 5px;
+  }
+  .tx-select-list[hidden] { display: none; }
+  .tx-select-group + .tx-select-group,
+  .tx-select-option + .tx-select-group { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--tx-hairline); }
+  .tx-select-group-label {
+    padding: 6px 8px 4px;
+    color: var(--tx-fg-subtle);
+    font-size: var(--tx-fs-xs);
+    font-weight: var(--tx-fw-semibold);
+    line-height: var(--tx-lh-tight);
+  }
+
+  .tx-select-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    padding: 6px 8px;
+    border-radius: calc(var(--tx-r-md) - 6px);
+    color: var(--tx-fg);
+    line-height: var(--tx-lh-tight);
+    cursor: pointer;
+    scroll-margin: 4px;
+  }
+  .tx-select-option[data-active] { background: color-mix(in srgb, var(--tx-accent) 14%, transparent); }
+  .tx-select-option[data-selected] { color: var(--tx-accent-text); font-weight: var(--tx-fw-medium); }
+  .tx-select-option[data-disabled] { color: var(--tx-fg-disabled); cursor: not-allowed; }
+  .tx-select-option-text { flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .tx-select-option-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tx-select-option-description { color: var(--tx-fg-subtle); font-size: var(--tx-fs-xs); font-weight: var(--tx-fw-regular); }
+  .tx-select-option[data-disabled] .tx-select-option-description { color: var(--tx-fg-disabled); }
+  .tx-select-check { flex: none; display: inline-flex; width: 16px; font-size: 16px; color: var(--tx-accent-text); }
+  .tx-select-match { background: none; color: inherit; font-weight: var(--tx-fw-semibold); text-decoration: underline; text-decoration-color: var(--tx-accent-border); text-decoration-thickness: 2px; text-underline-offset: 2px; }
+
+  .tx-select-empty { padding: 14px 12px; color: var(--tx-fg-subtle); font-size: var(--tx-fs-sm); text-align: center; }
+
+  @keyframes tx-select-in { from { opacity: 0; transform: scale(0.96); } }
+  @keyframes tx-select-in-up { from { opacity: 0; transform: scale(0.96); } }
+  @keyframes tx-select-out { to { opacity: 0; } }
+}

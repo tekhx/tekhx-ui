@@ -1,0 +1,22 @@
+/* Skeleton — a flat placeholder with a soft sweep. No motion under reduced motion. */
+@layer tx.components {
+  .tx-skeleton {
+    --_base: var(--tx-surface-3);
+    --_shine: color-mix(in srgb, var(--tx-surface-3) 55%, var(--tx-surface));
+    display: block;
+    flex: none;
+    width: 100%;
+    height: 14px;
+    max-width: 100%;
+    border-radius: var(--tx-r-sm);
+    background: linear-gradient(90deg, var(--_base) 0%, var(--_base) 35%, var(--_shine) 50%, var(--_base) 65%, var(--_base) 100%) 0 0 / 300% 100%;
+    animation: tx-skeleton-sweep 1.6s linear infinite;
+  }
+  [data-theme="dark"] .tx-skeleton { --_shine: color-mix(in srgb, var(--tx-surface-3) 70%, var(--tx-border-strong)); }
+  .tx-skeleton[data-shape="circle"] { border-radius: 50%; }
+  .tx-skeleton-text { display: flex; flex-direction: column; width: 100%; }
+  @keyframes tx-skeleton-sweep { from { background-position: 100% 0; } to { background-position: 0 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .tx-skeleton { animation: none; background: var(--_base); }
+  }
+}

@@ -1,0 +1,63 @@
+/* The visible box (.tx-input) holds the real <input> (.tx-input-field) and any
+   adornments. Textarea, Select and the pro fields share this face, so every
+   control in a form is one height, radius and border. */
+@layer tx.components {
+  .tx-input,
+  .tx-textarea {
+    --_h: var(--tx-h-md);
+    --_px: 12px;
+    --_fs: var(--tx-fs-md);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    height: var(--_h);
+    padding: 0 var(--_px);
+    background: var(--tx-control);
+    border: 1px solid var(--tx-control-border);
+    border-radius: var(--tx-r-sm);
+    box-shadow: var(--tx-elev-1);
+    color: var(--tx-fg);
+    font-size: var(--_fs);
+    transition: border-color var(--tx-dur-fast) var(--tx-ease), box-shadow var(--tx-dur-fast) var(--tx-ease), background-color var(--tx-dur-fast) var(--tx-ease);
+  }
+  .tx-input[data-size="sm"] { --_h: var(--tx-h-sm); --_px: 10px; --_fs: var(--tx-fs-sm); }
+  .tx-input[data-size="lg"] { --_h: var(--tx-h-lg); }
+  .tx-input:hover:not([data-disabled]),
+  .tx-textarea:hover:not([data-disabled]) { border-color: var(--tx-control-border-hover); background: var(--tx-control-hover); }
+  .tx-input:focus-within,
+  .tx-textarea:focus-within { border-color: var(--tx-accent); box-shadow: 0 0 0 3px var(--tx-ring-soft); background: var(--tx-control); }
+  .tx-input[data-invalid],
+  .tx-textarea[data-invalid] { border-color: var(--tx-danger); }
+  .tx-input[data-invalid]:focus-within,
+  .tx-textarea[data-invalid]:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--tx-danger) 30%, transparent); }
+  .tx-input[data-disabled],
+  .tx-textarea[data-disabled] { background: var(--tx-surface-2); border-color: var(--tx-border); color: var(--tx-fg-disabled); box-shadow: none; cursor: not-allowed; }
+
+  .tx-input-field {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+  .tx-input-field::placeholder,
+  .tx-textarea-field::placeholder { color: var(--tx-fg-subtle); opacity: 1; }
+  .tx-input-field:disabled { cursor: not-allowed; }
+  /* The ring is on the box; the inner field must not draw a second one. */
+  .tx-input-field:focus-visible,
+  .tx-textarea-field:focus-visible { outline: none; }
+  .tx-input-field[type="search"]::-webkit-search-cancel-button { display: none; }
+
+  .tx-input-adornment { display: inline-flex; align-items: center; flex: none; color: var(--tx-fg-subtle); font-size: inherit; white-space: nowrap; }
+  .tx-input-adornment > svg { font-size: 16px; }
+  /* A button inside a field (a calendar, a clear ×) stays inside it on touch too: the field is the 40px target. */
+  @media (pointer: coarse) { .tx-input-adornment .tx-icon-button { --_h: 32px; } }
+}

@@ -1,0 +1,128 @@
+/* Dialog and ConfirmDialog. A frosted window (--tx-frost-overlay; opaque when frosting is
+   off); record windows ("2xl", "full") stay opaque paper — they hold the data. Animates on
+   [data-state="open"|"closed"]; the alive layer adds a gentle spring. */
+@layer tx.components {
+  .tx-dialog-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--tx-z-overlay) + var(--_depth, 0) * 2);
+    background: var(--tx-scrim);
+    animation: tx-fade-in var(--tx-dur) var(--tx-ease);
+  }
+  .tx-dialog-overlay[data-state="closed"] { animation: tx-fade-out var(--tx-dur-fast) var(--tx-ease) forwards; }
+
+  .tx-dialog-positioner {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--tx-z-modal) + var(--_depth, 0) * 2);
+    display: grid;
+    /* One column no wider than the screen: wide content (an A4 page) scrolls inside the dialog instead of
+       stretching it past a phone's edge. */
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    padding: 24px 16px;
+    overflow-y: auto;
+    pointer-events: none;
+  }
+
+  .tx-dialog {
+    /* The app's fixed footer is under the overlay, not in this window: sticky bars inside rest on its edge. */
+    --tx-shell-footer-h: 0px;
+    --_w: 520px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: min(var(--_w), 100%);
+    max-height: calc(100dvh - 48px);
+    --tx-fg-subtle: var(--tx-frost-fg-subtle);
+    background: var(--tx-frost-overlay);
+    -webkit-backdrop-filter: var(--tx-frost-filter);
+    backdrop-filter: var(--tx-frost-filter);
+    color: var(--tx-fg);
+    border: 0.5px solid var(--tx-float-edge);
+    border-radius: var(--tx-r-lg);
+    box-shadow: var(--tx-elev-window);
+    pointer-events: auto;
+    outline: none;
+    animation: tx-dialog-in var(--tx-dur) var(--tx-ease);
+  }
+  .tx-dialog[data-state="closed"] { animation: tx-dialog-out var(--tx-dur-fast) var(--tx-ease) forwards; }
+  .tx-dialog[data-size="sm"] { --_w: 400px; }
+  .tx-dialog[data-size="lg"] { --_w: 720px; }
+  .tx-dialog[data-size="xl"] { --_w: 960px; }
+  .tx-dialog[data-size="full"] { --_w: 100%; height: calc(100dvh - 48px); }
+  /* A record over a page: wide, and a fixed height so the frame does not jump between tabs. */
+  .tx-dialog[data-size="2xl"] { --_w: 1240px; height: calc(100dvh - 48px); }
+  /* Record windows are paper: opaque, with the ordinary hint ink. */
+  .tx-dialog:is([data-size="2xl"], [data-size="full"]):not(.tx-drawer) {
+    --tx-fg-subtle: inherit;
+    background: var(--tx-overlay);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  @media (max-width: 640px) {
+    .tx-dialog-positioner:has(> .tx-dialog:is([data-size="2xl"], [data-size="full"])) { padding: 0; }
+    .tx-dialog:is([data-size="2xl"], [data-size="full"]) { width: 100%; height: 100dvh; max-height: 100dvh; border: 0; border-radius: 0; }
+  }
+
+  .tx-dialog-header { display: flex; flex-direction: column; gap: 6px; padding: 20px 24px 0; padding-right: 56px; }
+  .tx-dialog-title { font-size: var(--tx-fs-lg); font-weight: var(--tx-fw-semibold); letter-spacing: var(--tx-tracking-title); line-height: var(--tx-lh-tight); color: var(--tx-fg); }
+  .tx-dialog-description { font-size: var(--tx-fs-md); line-height: var(--tx-lh); color: var(--tx-fg-muted); }
+  .tx-dialog[data-scroll="content"] { overflow-y: auto; }
+  .tx-dialog[data-scroll="content"] .tx-dialog-body { flex: none; overflow: visible; }
+  .tx-dialog-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 16px 24px; font-size: var(--tx-fs-md); line-height: var(--tx-lh); }
+  .tx-dialog-header + .tx-dialog-footer { margin-top: 20px; }
+  .tx-dialog-footer {
+    display: flex;
+    flex-wrap: wrap-reverse;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 16px 24px;
+    border-top: 1px solid color-mix(in srgb, var(--tx-fg) 8%, transparent);
+    background: color-mix(in srgb, var(--tx-fg) 3%, transparent);
+    border-radius: 0 0 var(--tx-r-lg) var(--tx-r-lg);
+  }
+  .tx-dialog-x {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 5;   /* above anything the content pins: a sticky header or save bar never covers the way out */
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--tx-r-sm);
+    color: var(--tx-fg-subtle);
+    font-size: 18px;
+    cursor: pointer;
+  }
+  .tx-dialog-x:hover { background: color-mix(in srgb, var(--tx-fg) 8%, transparent); color: var(--tx-fg); }
+
+  @media (max-width: 520px) {
+    .tx-dialog-positioner { place-items: end center; padding: 0; }
+    .tx-dialog { width: 100%; max-height: 92dvh; border-radius: var(--tx-r-lg) var(--tx-r-lg) 0 0; }
+    .tx-dialog-footer { border-radius: 0; }
+    .tx-dialog-footer > * { flex: 1 1 auto; }
+  }
+
+  /* A short screen (a phone on its side): the window takes the height, its header, body and footer stay
+     slim, and only the body scrolls — the buttons at the foot are always in reach. A record fills the screen. */
+  @media (max-height: 560px) {
+    .tx-dialog-positioner { padding: 8px 16px; }
+    .tx-dialog { max-height: calc(100dvh - 16px); }
+    .tx-dialog-header { padding-top: 14px; gap: 4px; }
+    .tx-dialog-body { padding-block: 12px; }
+    .tx-dialog-header + .tx-dialog-footer { margin-top: 14px; }
+    .tx-dialog-footer { padding-block: 10px; }
+    .tx-dialog-x { top: 8px; right: 8px; }
+    .tx-dialog-positioner:has(> .tx-dialog:is([data-size="2xl"], [data-size="full"])) { padding: 0; }
+    .tx-dialog:is([data-size="2xl"], [data-size="full"]) { width: 100%; height: 100dvh; max-height: 100dvh; border: 0; border-radius: 0; }
+  }
+  /* A finger needs a bigger way out than a pointer. */
+  @media (pointer: coarse) { .tx-dialog-x { width: 40px; height: 40px; top: 10px; right: 10px; } }
+
+  @keyframes tx-fade-in { from { opacity: 0; } }
+  @keyframes tx-fade-out { to { opacity: 0; } }
+  @keyframes tx-dialog-in { from { opacity: 0; transform: scale(0.97); } }
+  @keyframes tx-dialog-out { to { opacity: 0; transform: translateY(4px) scale(0.98); } }
+}

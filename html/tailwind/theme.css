@@ -1,0 +1,99 @@
+/* Tekhx UI — the kit's tokens as Tailwind v4 theme values. GENERATED from the kit's tokens.css by
+   packages/html/scripts/build.tsx; do not edit.
+
+   1. In <head>, BEFORE the kit's stylesheet, put the kit's layer between Tailwind's base and its
+      utilities, so Tailwind's reset (preflight) does not undo the kit and your utilities still win:
+        <style>@layer theme, base, tx, components, utilities;</style>
+        <link rel="stylesheet" href="/tekhx-ui/tekhx-ui.css">
+        <link rel="stylesheet" href="/build/app.css">
+   2. In app.css, after Tailwind:
+        @import "tailwindcss";
+        @import "../public/tekhx-ui/html/tailwind/theme.css";
+
+   Utilities: bg-tx-surface, text-tx-fg-muted, border-tx-border, bg-tx-accent text-tx-accent-fg, rounded-tx-md,
+   shadow-tx-2, font-tx-sans, text-tx-sm, font-tx-semibold, tracking-tx-title, h-tx-md. `inline`: each utility
+   reads the live variable, so light / dark and your --tx-accent re-brand follow. */
+@theme inline {
+  --color-tx-bg: var(--tx-bg);
+  --color-tx-surface: var(--tx-surface);
+  --color-tx-chart-1: var(--tx-chart-1);
+  --color-tx-chart-5: var(--tx-chart-5);
+  --color-tx-surface-2: var(--tx-surface-2);
+  --color-tx-surface-3: var(--tx-surface-3);
+  --color-tx-overlay: var(--tx-overlay);
+  --color-tx-control: var(--tx-control);
+  --color-tx-control-hover: var(--tx-control-hover);
+  --color-tx-fg: var(--tx-fg);
+  --color-tx-fg-muted: var(--tx-fg-muted);
+  --color-tx-fg-subtle: var(--tx-fg-subtle);
+  --color-tx-fg-disabled: var(--tx-fg-disabled);
+  --color-tx-border: var(--tx-border);
+  --color-tx-border-strong: var(--tx-border-strong);
+  --color-tx-control-border: var(--tx-control-border);
+  --color-tx-control-border-hover: var(--tx-control-border-hover);
+  --color-tx-hairline: var(--tx-hairline);
+  --color-tx-scrim: var(--tx-scrim);
+  --color-tx-accent: var(--tx-accent);
+  --color-tx-accent-hover: var(--tx-accent-hover);
+  --color-tx-accent-fg: var(--tx-accent-fg);
+  --color-tx-accent-text: var(--tx-accent-text);
+  --color-tx-accent-subtle: var(--tx-accent-subtle);
+  --color-tx-accent-border: var(--tx-accent-border);
+  --color-tx-ring: var(--tx-ring);
+  --color-tx-info: var(--tx-info);
+  --color-tx-success: var(--tx-success);
+  --color-tx-warning: var(--tx-warning);
+  --color-tx-danger: var(--tx-danger);
+  --color-tx-neutral: var(--tx-neutral);
+  --color-tx-on-tone: var(--tx-on-tone);
+  --color-tx-count-bg: var(--tx-count-bg);
+  --color-tx-info-fg: var(--tx-info-fg);
+  --color-tx-warning-fg: var(--tx-warning-fg);
+  --color-tx-neutral-solid: var(--tx-neutral-solid);
+  --color-tx-neutral-solid-hover: var(--tx-neutral-solid-hover);
+  --color-tx-neutral-solid-fg: var(--tx-neutral-solid-fg);
+  --color-tx-highlight: var(--tx-highlight);
+  --color-tx-paper: var(--tx-paper);
+  --color-tx-ring-halo: var(--tx-ring-halo);
+  --radius-tx-sm: var(--tx-r-sm);
+  --radius-tx-md: var(--tx-r-md);
+  --radius-tx-lg: var(--tx-r-lg);
+  --radius-tx-full: var(--tx-r-full);
+  --shadow-tx-1: var(--tx-elev-1);
+  --shadow-tx-2: var(--tx-elev-2);
+  --shadow-tx-3: var(--tx-elev-3);
+  --shadow-tx-float: var(--tx-elev-float);
+  --shadow-tx-window: var(--tx-elev-window);
+  --text-tx-xs: var(--tx-fs-xs);
+  --text-tx-sm: var(--tx-fs-sm);
+  --text-tx-md: var(--tx-fs-md);
+  --text-tx-lg: var(--tx-fs-lg);
+  --text-tx-xl: var(--tx-fs-xl);
+  --text-tx-2xl: var(--tx-fs-2xl);
+  --text-tx-3xl: var(--tx-fs-3xl);
+  --text-tx-4xl: var(--tx-fs-4xl);
+  --font-weight-tx-regular: var(--tx-fw-regular);
+  --font-weight-tx-medium: var(--tx-fw-medium);
+  --font-weight-tx-semibold: var(--tx-fw-semibold);
+  --font-weight-tx-bold: var(--tx-fw-bold);
+  --tracking-tx-display: var(--tx-tracking-display);
+  --tracking-tx-title: var(--tx-tracking-title);
+  --tracking-tx-body: var(--tx-tracking-body);
+  --tracking-tx-label: var(--tx-tracking-label);
+  --tracking-tx-caps: var(--tx-tracking-caps);
+  --font-tx-sans: var(--tx-font-sans);
+  --font-tx-mono: var(--tx-font-mono);
+  --spacing-tx-1: var(--tx-space-1);
+  --spacing-tx-2: var(--tx-space-2);
+  --spacing-tx-3: var(--tx-space-3);
+  --spacing-tx-4: var(--tx-space-4);
+  --spacing-tx-5: var(--tx-space-5);
+  --spacing-tx-6: var(--tx-space-6);
+  --spacing-tx-8: var(--tx-space-8);
+  --height-tx-sm: var(--tx-h-sm);
+  --height-tx-md: var(--tx-h-md);
+  --height-tx-lg: var(--tx-h-lg);
+}
+
+/* `dark:` follows the kit's theme switch (<html data-theme="dark">), not only the OS setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

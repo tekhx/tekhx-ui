@@ -1,0 +1,34 @@
+<button type="button" aria-haspopup="dialog" aria-expanded="false" class="tx-button" data-variant="outline" data-tone="neutral" data-size="md" data-tx-open="new-stock-transfer-dialog"><span class="tx-button-label">New stock transfer</span></button>
+<dialog class="tx-modal" id="new-stock-transfer-dialog" aria-labelledby="select-dialog-1-title" aria-describedby="select-dialog-1-desc">
+  <div class="tx-dialog-overlay" data-state="closed" aria-hidden="true"></div>
+  <div class="tx-dialog-positioner" data-state="closed">
+    <div tabindex="-1" data-state="closed" data-size="sm" data-scroll="body" class="tx-dialog">
+      <div class="tx-dialog-header">
+        <h2 id="select-dialog-1-title" class="tx-dialog-title">New stock transfer</h2>
+        <p id="select-dialog-1-desc" class="tx-dialog-description">Escape closes an open list first, then the dialog.</p>
+      </div>
+      <div class="tx-dialog-body" style="display:grid;gap:14px">
+        <div class="tx-field" data-orientation="vertical">
+          <div class="tx-field-label-row"><label id="tx-field-select-dialog-2-label" class="tx-field-label" for="tx-field-select-dialog-2">From warehouse</label></div>
+          <div class="tx-field-body">
+            <div class="tx-input tx-select" data-searchable="false" data-size="md" data-state="closed" data-tx-select><button type="button" role="combobox" data-autofocus="true" id="tx-field-select-dialog-2" aria-haspopup="listbox" aria-expanded="false" class="tx-select-trigger"><span class="tx-select-value">North depot</span></button><span class="tx-select-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span><select hidden tabindex="-1" aria-hidden="true"><option value="north" data-description="4,210 units on hand" selected>North depot</option><option value="port" data-description="1,980 units on hand">Port warehouse</option><option value="south" data-description="Out of stock" disabled>South yard</option></select></div>
+          </div>
+        </div>
+        <div class="tx-field" data-orientation="vertical">
+          <div class="tx-field-label-row"><label id="tx-field-select-dialog-4-label" class="tx-field-label" for="tx-field-select-dialog-4">Reason</label></div>
+          <div class="tx-field-body">
+            <div class="tx-input tx-select" data-searchable="false" data-placeholder-text="Choose a reason" data-size="md" data-state="closed" data-placeholder data-tx-select><button type="button" role="combobox" id="tx-field-select-dialog-4" aria-haspopup="listbox" aria-expanded="false" class="tx-select-trigger"><span class="tx-select-value">Choose a reason</span></button><span class="tx-select-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span><select hidden tabindex="-1" aria-hidden="true"><option value="restock">Restock</option><option value="transfer">Branch transfer</option><option value="return">Customer return</option><option value="damaged">Damaged goods</option></select></div>
+          </div>
+        </div>
+        <div class="tx-field" data-orientation="vertical">
+          <div class="tx-field-label-row"><label id="tx-field-select-dialog-6-label" class="tx-field-label" for="tx-field-select-dialog-6">Quantity</label></div>
+          <div class="tx-field-body">
+            <div class="tx-input" data-size="md"><input inputmode="numeric" id="tx-field-select-dialog-6" class="tx-input-field" value="120"></div>
+          </div>
+        </div>
+      </div>
+      <div class="tx-dialog-footer"><button type="button" data-tx-close class="tx-button" data-variant="outline" data-tone="neutral" data-size="md"><span class="tx-button-label">Cancel</span></button><button type="button" class="tx-button" data-variant="solid" data-tone="accent" data-size="md"><span class="tx-button-label">Create transfer</span></button></div>
+      <button type="button" class="tx-dialog-x" data-tx-close aria-label="Close" data-tx-tooltip="Close" data-tx-tooltip-kbd="Esc" data-tx-tooltip-side="bottom"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    </div>
+  </div>
+</dialog>

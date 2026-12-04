@@ -1,0 +1,31 @@
+/* Popover. A frosted panel (--tx-frost-overlay; opaque when frosting is off) that grows
+   out of its trigger with a quick scale + fade ([data-state], [data-side], [data-align]). */
+@layer tx.components {
+  .tx-popover {
+    --tx-fg-subtle: var(--tx-frost-fg-subtle);
+    position: fixed;
+    z-index: var(--tx-z-popover);
+    width: max-content;
+    min-width: 220px;
+    max-width: min(380px, calc(100vw - 16px));
+    overflow-y: auto;
+    padding: 16px;
+    background: var(--tx-frost-overlay);
+    -webkit-backdrop-filter: var(--tx-frost-filter);
+    backdrop-filter: var(--tx-frost-filter);
+    color: var(--tx-fg);
+    border: 0.5px solid var(--tx-float-edge);
+    border-radius: var(--tx-r-md);
+    box-shadow: var(--tx-elev-float);
+    font-family: var(--tx-font-sans);
+    font-size: var(--tx-fs-md);
+    line-height: var(--tx-lh);
+    outline: none;
+    transform-origin: var(--tx-origin);
+    animation: tx-popover-in var(--tx-dur) var(--tx-ease);
+  }
+  .tx-popover[data-state="closed"] { animation: tx-popover-out var(--tx-dur-fast) var(--tx-ease) forwards; }
+
+  @keyframes tx-popover-in { from { opacity: 0; scale: 0.95; } }
+  @keyframes tx-popover-out { to { opacity: 0; scale: 0.98; } }
+}

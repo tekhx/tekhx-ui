@@ -1,0 +1,31 @@
+/* Pagination. The page buttons are .tx-pagination-page ([aria-current="page"] on the
+   current one). Below 560px of container width it turns compact: previous, "Page 3 of 65", next. */
+@layer tx.components {
+  .tx-pagination { container-type: inline-size; width: 100%; font-size: var(--tx-fs-sm); color: var(--tx-fg-muted); }
+  .tx-pagination-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+  .tx-pagination-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; min-width: 0; }
+  .tx-pagination-summary { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tx-pagination-summary b { font-weight: var(--tx-fw-medium); color: var(--tx-fg); }
+  .tx-pagination-size { display: inline-flex; align-items: center; gap: 8px; }
+  .tx-pagination-size-label { font-weight: var(--tx-fw-medium); }
+  .tx-pagination-size .tx-button { font-variant-numeric: tabular-nums; min-width: 40px; }
+
+  .tx-pagination-pages { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+  .tx-pagination-list { display: flex; align-items: center; gap: 2px; }
+  .tx-pagination-page { min-width: var(--tx-h-md); padding: 0 8px; font-variant-numeric: tabular-nums; }
+  .tx-pagination[data-size="sm"] .tx-pagination-page { min-width: var(--tx-h-sm); padding: 0 6px; }
+  .tx-pagination-page[data-selected] { font-weight: var(--tx-fw-semibold); }
+  .tx-pagination-ellipsis { display: inline-grid; place-items: center; width: 28px; color: var(--tx-fg-subtle); }
+  .tx-pagination-ellipsis > svg { display: block; }
+  .tx-pagination-compact { display: none; padding: 0 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tx-pagination-compact b { font-weight: var(--tx-fw-semibold); color: var(--tx-fg); }
+
+  @container (max-width: 559px) {
+    .tx-pagination-list { display: none; }
+    .tx-pagination-compact { display: inline; }
+    .tx-pagination-pages { margin-left: 0; width: 100%; justify-content: space-between; }
+    .tx-pagination-meta { width: 100%; justify-content: space-between; }
+    /* A long summary ("… · filtered from 168") wraps on a phone rather than running off the edge. */
+    .tx-pagination-summary { white-space: normal; min-width: 0; }
+  }
+}

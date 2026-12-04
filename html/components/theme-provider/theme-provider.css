@@ -1,0 +1,5 @@
+/* ThemeProvider with scope="local" renders a .tx-theme-scope wrapper: it takes the
+   theme's page colours so a dark island inside a light page reads as dark. */
+@layer tx.components {
+  .tx-theme-scope { background: var(--tx-bg); color: var(--tx-fg); }
+}

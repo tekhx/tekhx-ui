@@ -1,0 +1,32 @@
+<button type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed" class="tx-button" data-variant="outline" data-tone="neutral" data-size="md" aria-controls="popover-filter-1-popover"><span class="tx-button-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="filter" data-variant="duotone" class="tx-icon tx-icon-duo" style="font-size:16px;--tx-icon-stroke:2"><circle class="tx-icon-ghost tx-icon-fall" cx="10" cy="2" r=".9" fill="currentColor" stroke="none"></circle><circle class="tx-icon-ghost tx-icon-fall" style="--tx-d:.12s" cx="14" cy="1.5" r=".9" fill="currentColor" stroke="none"></circle><g class="tx-icon-bump tx-icon-ob"><path class="tx-icon-tone" d="M4 4.5h16l-6.25 7.5v6.25L10.25 20v-8z"></path></g></svg></span><span class="tx-button-label">Filter invoices</span></button>
+<div id="popover-filter-1-popover" role="dialog" tabindex="-1" data-state="closed" data-side="bottom" data-align="start" class="tx-popover" style="width:320px" aria-label="Filter invoices" hidden>
+  <form style="display:grid;gap:12px">
+    <div class="tx-field" data-orientation="vertical">
+      <div class="tx-field-label-row"><label id="tx-field-popover-filter-2-label" class="tx-field-label" for="tx-field-popover-filter-2">Customer</label></div>
+      <div class="tx-field-body">
+        <div class="tx-input" data-size="md"><input placeholder="Any customer" id="tx-field-popover-filter-2" class="tx-input-field" value></div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div class="tx-field" data-orientation="vertical">
+        <div class="tx-field-label-row"><label id="tx-field-popover-filter-3-label" class="tx-field-label" for="tx-field-popover-filter-3">Amount from</label></div>
+        <div class="tx-field-body">
+          <div class="tx-input" data-size="md"><input inputmode="decimal" placeholder="0.00" id="tx-field-popover-filter-3" class="tx-input-field" value></div>
+        </div>
+      </div>
+      <div class="tx-field" data-orientation="vertical">
+        <div class="tx-field-label-row"><label id="tx-field-popover-filter-4-label" class="tx-field-label" for="tx-field-popover-filter-4">to</label></div>
+        <div class="tx-field-body">
+          <div class="tx-input" data-size="md"><input inputmode="decimal" placeholder="Any" id="tx-field-popover-filter-4" class="tx-input-field" value></div>
+        </div>
+      </div>
+    </div>
+    <div class="tx-field" data-orientation="vertical">
+      <div class="tx-field-label-row"><label id="tx-field-popover-filter-5-label" class="tx-field-label" for="tx-field-popover-filter-5">Due before</label></div>
+      <div class="tx-field-body">
+        <div class="tx-input" data-size="md"><input type="date" id="tx-field-popover-filter-5" class="tx-input-field" value></div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px"><button type="button" class="tx-button" data-variant="ghost" data-tone="neutral" data-size="md"><span class="tx-button-label">Reset</span></button><button type="submit" data-tx-close class="tx-button" data-variant="solid" data-tone="accent" data-size="md"><span class="tx-button-label">Apply</span></button></div>
+  </form>
+</div>

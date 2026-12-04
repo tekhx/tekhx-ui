@@ -1,0 +1,33 @@
+{
+  "name": "tekhx-ui",
+  "version": "0.1.0",
+  "description": "Add Tekhx UI components to your React project \u2014 copies the source in, resolves dependencies, unlocks Pro components with a license key.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://ui.tekhx.com",
+  "bin": {
+    "tekhx-ui": "./bin/tekhx-ui.mjs"
+  },
+  "exports": {
+    ".": "./src/main.mjs",
+    "./registry": "./src/registry.mjs",
+    "./constants": "./src/constants.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "templates",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "react",
+    "ui",
+    "components",
+    "dashboard",
+    "cli",
+    "tekhx"
+  ]
+}

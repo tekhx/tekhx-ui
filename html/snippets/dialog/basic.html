@@ -1,0 +1,30 @@
+<button type="button" aria-haspopup="dialog" aria-expanded="false" class="tx-button" data-variant="outline" data-tone="neutral" data-size="md" data-tx-open="edit-customer-dialog"><span class="tx-button-label">Edit customer</span></button>
+<dialog class="tx-modal" id="edit-customer-dialog" aria-labelledby="dialog-basic-1-title" aria-describedby="dialog-basic-1-desc">
+  <div class="tx-dialog-overlay" data-state="closed" aria-hidden="true"></div>
+  <div class="tx-dialog-positioner" data-state="closed">
+    <div tabindex="-1" data-state="closed" data-size="md" data-scroll="body" class="tx-dialog">
+      <div class="tx-dialog-header">
+        <h2 id="dialog-basic-1-title" class="tx-dialog-title">Edit customer</h2>
+        <p id="dialog-basic-1-desc" class="tx-dialog-description">Changes apply to new invoices. Posted ones keep the old details.</p>
+      </div>
+      <div class="tx-dialog-body">
+        <form id="customer-form" style="display:grid;gap:14px">
+          <div class="tx-field" data-orientation="vertical">
+            <div class="tx-field-label-row"><label id="tx-field-dialog-basic-2-label" class="tx-field-label" for="tx-field-dialog-basic-2">Company name<span class="tx-field-required" aria-hidden="true">*</span></label></div>
+            <div class="tx-field-body">
+              <div class="tx-input" data-size="md"><input data-autofocus="true" id="tx-field-dialog-basic-2" required class="tx-input-field" value="Northwind Supply Co."></div>
+            </div>
+          </div>
+          <div class="tx-field" data-orientation="vertical">
+            <div class="tx-field-label-row"><label id="tx-field-dialog-basic-3-label" class="tx-field-label" for="tx-field-dialog-basic-3">Billing email</label></div>
+            <div class="tx-field-body">
+              <div class="tx-input" data-size="md"><input type="email" id="tx-field-dialog-basic-3" class="tx-input-field" value="accounts@northwind.example"></div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="tx-dialog-footer"><button type="button" data-tx-close class="tx-button" data-variant="outline" data-tone="neutral" data-size="md"><span class="tx-button-label">Cancel</span></button><button type="submit" form="customer-form" class="tx-button" data-variant="solid" data-tone="accent" data-size="md"><span class="tx-button-label">Save customer</span></button></div>
+      <button type="button" class="tx-dialog-x" data-tx-close aria-label="Close" data-tx-tooltip="Close" data-tx-tooltip-kbd="Esc" data-tx-tooltip-side="bottom"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    </div>
+  </div>
+</dialog>

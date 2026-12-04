@@ -1,0 +1,127 @@
+/* Your app's own styles. The kit's stylesheet (src/tekhx-ui/tekhx-ui.css) is layered, so
+   anything here wins over it without !important. Kit classes are `tx-…`; yours are `app-…`. */
+html, body { margin: 0; }
+body { min-height: 100dvh; background: var(--tx-bg); color: var(--tx-fg); font-family: var(--tx-font-sans); }
+
+.app-muted { color: var(--tx-fg-subtle); }
+.app-blank { min-height: 100dvh; background: var(--tx-bg); }
+.app-num { font-variant-numeric: tabular-nums; }
+.app-link { color: var(--tx-accent-text); font-weight: 500; text-decoration: none; }
+.app-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.app-link:focus-visible { outline: 2px solid var(--tx-ring); outline-offset: 2px; border-radius: 2px; }
+
+/* ── brand ── */
+.app-brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; color: var(--tx-fg); text-decoration: none; }
+.app-brand svg { flex: none; display: block; }
+.app-brand-name { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+
+/* ── top bar ── */
+.app-crumbs { min-width: 0; }
+.app-top-end { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.app-search {
+  display: inline-flex; align-items: center; gap: 8px; height: 34px; width: 260px; padding: 0 8px 0 10px; margin-right: 6px;
+  border: 1px solid var(--tx-border); border-radius: var(--tx-r-sm); background: var(--tx-control); color: var(--tx-fg-subtle);
+  font: inherit; font-size: 13px; cursor: pointer;
+}
+.app-search:hover { border-color: var(--tx-border-strong); color: var(--tx-fg-muted); }
+.app-search:focus-visible { outline: 2px solid var(--tx-ring); outline-offset: 2px; }
+.app-search-text { flex: 1; text-align: left; }
+.app-search-icon { display: none; }
+@media (max-width: 860px) { .app-search { display: none; } .app-search-icon { display: inline-flex; } }
+@media (max-width: 520px) { .app-crumbs { display: none; } }
+
+/* ── notifications ── */
+.app-inbox { width: min(380px, calc(100vw - 24px)); padding: 0; overflow: hidden; }
+.app-inbox-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 12px 6px 16px; }
+.app-inbox-head strong { font-size: 15px; }
+.app-inbox-list { list-style: none; margin: 0; padding: 4px; max-height: min(420px, 60vh); overflow-y: auto; display: grid; gap: 1px; }
+.app-inbox-li { display: block; }
+.app-inbox-item {
+  width: 100%; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; align-items: start; padding: 10px;
+  border: 0; border-radius: var(--tx-r-sm); background: none; color: var(--tx-fg-muted); font: inherit; font-size: 13px; line-height: 1.4; text-align: left; cursor: pointer;
+}
+.app-inbox-item:hover { background: var(--tx-surface-3); }
+.app-inbox-item:focus-visible { outline: 2px solid var(--tx-ring); outline-offset: -2px; }
+.app-inbox-item[data-unread] { color: var(--tx-fg); }
+.app-inbox-item strong { color: var(--tx-fg); font-weight: 600; }
+.app-inbox-text { display: grid; gap: 2px; min-width: 0; }
+.app-inbox-text .app-muted { font-size: 12px; }
+.app-inbox-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--tx-r-md); background: var(--tx-surface-3); color: var(--tx-fg-muted); }
+.app-inbox-icon[data-tone="success"] { background: var(--tx-success-subtle); color: var(--tx-success-text); }
+.app-inbox-icon[data-tone="danger"] { background: var(--tx-danger-subtle); color: var(--tx-danger-text); }
+.app-inbox-icon[data-tone="accent"] { background: var(--tx-accent-subtle); color: var(--tx-accent-text); }
+.app-inbox-empty { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; padding: 28px 16px; color: var(--tx-fg-subtle); font-size: 13px; }
+
+/* ── account menu ── */
+.app-account { min-width: 250px; }
+.app-account-head { display: flex; align-items: center; gap: 10px; padding: 8px 10px; }
+.app-account-who { display: grid; min-width: 0; line-height: 1.3; }
+.app-account-who strong { font-size: 14px; }
+.app-account-who .app-muted { font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
+
+/* ── pages ── */
+.app-page { display: grid; gap: 20px; min-width: 0; }
+.app-page-narrow { max-width: 1080px; }
+.app-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.app-stats-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.app-split { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.app-split > * { min-width: 0; }
+.app-chart { padding-top: 20px; }
+@media (max-width: 1180px) { .app-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .app-stats-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1100px) { .app-split { grid-template-columns: minmax(0, 1fr); } }
+/* A phone on its side: four short figures in one row, so the table is still in view. */
+@media (max-height: 560px) and (min-width: 700px) {
+  .app-stats:not(.app-stats-3) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .app-stats .tx-stat { padding: 12px 14px; }
+}
+@media (max-width: 640px) {
+  .app-page { gap: 16px; }
+  .app-stats, .app-stats-3 { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .app-stats-3 > :last-child { grid-column: span 2; }
+  .app-stats .tx-stat { padding: 12px 13px; }
+  .app-stats .tx-stat-value { font-size: 20px; }
+  .app-stats .tx-stat-trend { display: none; }
+}
+
+.app-who { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.app-due { display: inline-flex; align-items: center; gap: 8px; }
+.app-late { padding: 1px 6px; border-radius: var(--tx-r-xs); background: var(--tx-danger-subtle); color: var(--tx-danger-text); font-size: 11.5px; font-weight: 600; }
+
+/* ── dashboard: needs attention ── */
+.app-attention-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.app-attention-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--tx-hairline); }
+.app-attention-row:first-child { border-top: 0; padding-top: 0; }
+.app-attention-main { display: grid; gap: 2px; min-width: 0; }
+.app-attention-main .app-muted { font-size: 12px; }
+.app-attention-end { display: flex; align-items: center; gap: 10px; flex: none; }
+
+/* ── the invoice modal ── */
+.app-record-form { display: contents; }
+.app-record-title { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.app-switches { display: grid; gap: 14px; }
+.app-fit { justify-self: start; width: fit-content; max-width: 100%; }
+
+/* ── sign in ── */
+.app-auth { min-height: 100dvh; }
+.app-auth-form { display: grid; gap: 14px; }
+.app-auth-hint { margin: 0; text-align: center; font-size: 12.5px; color: var(--tx-fg-subtle); }
+.app-auth-aside {
+  position: relative; overflow: hidden; display: grid; align-content: end; gap: 14px; height: 100%; padding: clamp(28px, 5vw, 56px);
+  box-sizing: border-box; color: var(--tx-accent-fg);
+}
+/* The mark again, large and faint, as the panel's texture. */
+.app-auth-art { position: absolute; top: -8%; right: -18%; width: 78%; height: auto; opacity: 0.12; pointer-events: none; }
+.app-auth-mark { position: relative; display: block; margin-bottom: 8px; }
+.app-auth-quote { position: relative; margin: 0; max-width: 26ch; font-size: clamp(20px, 2.2vw, 28px); font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+.app-auth-by { position: relative; margin: 0; opacity: 0.78; }
+.app-eye { display: grid; place-items: center; width: 28px; height: 28px; margin-right: -6px; border: 0; border-radius: var(--tx-r-sm); background: none; color: var(--tx-fg-subtle); cursor: pointer; }
+.app-eye:hover { background: var(--tx-surface-3); color: var(--tx-fg); }
+.app-eye:focus-visible { outline: 2px solid var(--tx-ring); }
+
+/* ── error pages ── */
+.app-error { display: grid; grid-template-rows: auto 1fr auto; min-height: 100dvh; background: var(--tx-bg); }
+.app-error-top, .app-error-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 18px clamp(16px, 4vw, 40px); }
+.app-error-main { display: grid; place-items: center; padding: 24px clamp(16px, 4vw, 40px); }
+.app-error-foot { font-size: 13px; color: var(--tx-fg-subtle); border-top: 1px solid var(--tx-hairline); }
+.app-error-foot a { color: var(--tx-accent-text); text-decoration: none; }

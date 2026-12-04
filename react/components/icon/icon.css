@@ -1,0 +1,242 @@
+/* Icon — base look and hover motion.
+
+   An icon sits still. It moves once when its HOST is hovered or keyboard-focused
+   (a link, button, menu item, tab or anything with `data-icon-host`), so every
+   button and menu row animates its glyph with no wiring. `.tx-icon-loop` plays
+   forever. Reduced motion turns every animation off. */
+@layer tx.components {
+.tx-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+  flex: none;
+  overflow: visible;
+  stroke-width: var(--tx-icon-stroke, 1.75);
+  --tx-icon-ease: cubic-bezier(.45, 0, .2, 1);
+  --tx-icon-spring: cubic-bezier(.34, 1.4, .64, 1);
+}
+.tx-icon-loop { --tx-icon-iter: infinite; }
+.tx-icon * { transform-box: fill-box; transform-origin: center; }
+.tx-icon .tx-icon-tone { fill: none; }
+.tx-icon-duo .tx-icon-tone { fill: var(--tx-icon-tone, color-mix(in srgb, var(--tx-accent, currentColor) 26%, transparent)); }
+.tx-icon .tx-icon-ghost { opacity: 0; }
+/* Solid (see icon.tsx): body red, details green and screened; the filter keeps the XOR. */
+.tx-icon .tx-icon-solid .tx-icon-tone { fill: #f00; stroke: #f00; }
+.tx-icon .tx-icon-solid :not(g, .tx-icon-tone) { stroke: #0f0; mix-blend-mode: screen; }
+.tx-icon .tx-icon-solid [fill="currentColor"]:not(.tx-icon-tone) { fill: #0f0; }
+.tx-icon-still * { animation: none !important; }
+.tx-icon .tx-icon-draw { stroke-dasharray: 1; }
+.tx-icon .tx-icon-ob { transform-origin: 50% 100%; }
+.tx-icon .tx-icon-ot { transform-origin: 50% 0; }
+.tx-icon .tx-icon-obl { transform-origin: 0 100%; }
+.tx-icon .tx-icon-otl { transform-origin: 0 0; }
+
+:is(a, button, summary, label, [role="button"], [role="menuitem"], [role="tab"], [role="option"], [role="link"], [data-icon-host]):is(:hover, :focus-visible) .tx-icon, .tx-icon:hover, .tx-icon-loop {
+  & .tx-icon-pop { animation: tx-icon-pop .62s var(--tx-icon-spring) var(--tx-d, 0s) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-spin { animation: tx-icon-spin .9s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-hop { animation: tx-icon-hop .7s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-draw { animation: tx-icon-draw .55s var(--tx-icon-ease) var(--tx-d, 0s) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-drive { animation: tx-icon-drive 1s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-rumble { animation: tx-icon-rumble .5s linear var(--tx-icon-iter, 1) both; }
+  & .tx-icon-roll { animation: tx-icon-roll 1s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-whoosh { animation: tx-icon-whoosh .7s var(--tx-icon-ease) var(--tx-d, 0s) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-print { animation: tx-icon-print .7s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-coin { animation: tx-icon-coin 1s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-squash { animation: tx-icon-squash 1s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-rise { animation: tx-icon-rise .75s var(--tx-icon-spring) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-nod { animation: tx-icon-nod .75s var(--tx-icon-ease) .1s var(--tx-icon-iter, 1) both; }
+  & .tx-icon-press { animation: tx-icon-press .8s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-ink { animation: tx-icon-ink .8s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-grow { animation: tx-icon-grow .6s var(--tx-icon-spring) var(--tx-d, 0s) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-swing { animation: tx-icon-swing .9s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-clap { animation: tx-icon-clap .9s var(--tx-icon-ease) .05s var(--tx-icon-iter, 1) both; }
+  & .tx-icon-flash { animation: tx-icon-flash .9s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-tick { animation: tx-icon-tick .45s var(--tx-icon-spring) var(--tx-d, 0s) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-drop { animation: tx-icon-drop .9s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-bump { animation: tx-icon-bump .9s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-pulse { animation: tx-icon-pulse .6s var(--tx-icon-spring) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-lid { animation: tx-icon-lid .9s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-dl { animation: tx-icon-dl .85s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-tray { animation: tx-icon-tray .85s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-scan { animation: tx-icon-scan 1s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-turn { animation: tx-icon-turn .6s var(--tx-icon-spring) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-plus { animation: tx-icon-plus .6s var(--tx-icon-spring) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-write { animation: tx-icon-write .8s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-spinner { animation: tx-icon-roll .9s linear var(--tx-icon-iter, 1) both; }
+  & .tx-icon-jump { animation: tx-icon-jump .7s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-stem { animation: tx-icon-tray .7s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-wobble { animation: tx-icon-wobble .7s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-blink { animation: tx-icon-blink .7s steps(1) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-nope { animation: tx-icon-nope .55s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-tilt { animation: tx-icon-tilt .7s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-shrug { animation: tx-icon-shrug .75s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-lift { animation: tx-icon-lift .9s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-jiggle { animation: tx-icon-jiggle .9s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-half { animation: tx-icon-half .8s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-feed { animation: tx-icon-feed .9s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-ul { animation: tx-icon-ul .85s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-peel { animation: tx-icon-peel .6s var(--tx-icon-spring) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-nudge { animation: tx-icon-nudge .7s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-trail { animation: tx-icon-trail .7s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-fall { animation: tx-icon-fall .9s var(--tx-icon-ease) var(--tx-d, 0s) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-flap { animation: tx-icon-flap .9s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-sweep { animation: tx-icon-sweep 1s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-docs-flip { animation: tx-icon-docs-flip .8s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-docs-fold { animation: tx-icon-docs-fold .7s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-docs-back { animation: tx-icon-docs-back .7s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-extras-scan { animation: tx-icon-extras-scan .9s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-extras-snipa { animation: tx-icon-extras-snipa .6s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-extras-snipb { animation: tx-icon-extras-snipb .6s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-money-swipe { animation: tx-icon-money-swipe .7s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-money-flutter { animation: tx-icon-money-flutter .7s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-money-flip { animation: tx-icon-money-flip .8s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-money-key { animation: tx-icon-money-key .45s var(--tx-icon-ease) var(--tx-d, 0s) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-money-open { animation: tx-icon-money-open .8s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-money-scan { animation: tx-icon-money-scan .9s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-money-back { animation: tx-icon-money-back .7s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-money-rewind { animation: tx-icon-money-rewind .8s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-stock-back { animation: tx-icon-stock-back .7s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-stock-up { animation: tx-icon-stock-up .7s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-stock-down { animation: tx-icon-stock-down .7s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-stock-rise { animation: tx-icon-stock-rise .9s var(--tx-icon-ease) var(--tx-d, 0s) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-stock-globe { animation: tx-icon-stock-globe .9s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-system-out-l { animation: tx-icon-system-out-l .6s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-system-out-r { animation: tx-icon-system-out-r .6s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-system-wave { animation: tx-icon-system-wave .8s var(--tx-icon-ease) var(--tx-d, 0s) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-system-tap { animation: tx-icon-system-tap .6s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-system-door { animation: tx-icon-system-door .9s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-system-blink { animation: tx-icon-system-blink .6s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-system-hammer { animation: tx-icon-system-hammer .7s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-system-slide { animation: tx-icon-system-slide .8s var(--tx-icon-ease) var(--tx-d, 0s) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-system-drift { animation: tx-icon-system-drift .9s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-time-down { animation: tx-icon-time-down .45s var(--tx-icon-spring) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-time-slice { animation: tx-icon-time-slice .6s var(--tx-icon-spring) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-time-needle { animation: tx-icon-time-needle .9s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-time-flutter { animation: tx-icon-time-flutter .8s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-time-beat { animation: tx-icon-time-beat .8s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-time-ring { animation: tx-icon-time-ring .8s linear var(--tx-icon-iter, 1) both; }
+  & .tx-icon-time-rewind { animation: tx-icon-time-rewind .9s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-time-fly { animation: tx-icon-time-fly .85s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-time-left { animation: tx-icon-time-left .7s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-time-right { animation: tx-icon-time-right .7s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-ui-diag { animation: tx-icon-ui-diag .7s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-ui-up { animation: tx-icon-ui-up .7s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-ui-down { animation: tx-icon-ui-down .7s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-ui-bold { animation: tx-icon-ui-bold .6s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-ui-lean { animation: tx-icon-ui-lean .6s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-ui-paint { animation: tx-icon-ui-paint .6s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-ui-reel { animation: tx-icon-ui-reel .7s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-ui-strike { animation: tx-icon-ui-strike .8s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-ui-ne { animation: tx-icon-ui-ne .7s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-ui-sw { animation: tx-icon-ui-sw .7s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-ui-stick { animation: tx-icon-ui-stick .6s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-ui-snap { animation: tx-icon-ui-snap .7s var(--tx-icon-spring) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-ui-back { animation: tx-icon-ui-back .7s var(--tx-icon-ease) var(--tx-icon-iter, 1) both; }
+  & .tx-icon-ui-zoom { animation: tx-icon-ui-zoom .6s var(--tx-icon-spring) var(--tx-icon-iter, 1) both; }
+}
+
+@keyframes tx-icon-pop { 0% { transform: scale(1); } 30% { transform: scale(.7); } 65% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes tx-icon-spin { 0% { transform: rotate(0); } 75% { transform: rotate(100deg); } 100% { transform: rotate(90deg); } }
+@keyframes tx-icon-hop { 0% { transform: none; } 20% { transform: translateY(.5px) scale(1.05, .9); } 45% { transform: translateY(-3px) scale(.97, 1.04); } 70% { transform: scale(1.03, .96); } 85%, 100% { transform: none; } }
+@keyframes tx-icon-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes tx-icon-drive { 0% { transform: none; } 35% { transform: translateX(2px); } 100% { transform: none; } }
+@keyframes tx-icon-rumble { 0%, 40%, 80%, 100% { transform: none; } 20% { transform: translateY(-.7px); } 60% { transform: translateY(-.4px); } }
+@keyframes tx-icon-roll { to { transform: rotate(360deg); } }
+@keyframes tx-icon-whoosh { 0% { opacity: 0; transform: translateX(1px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateX(-3px); } }
+@keyframes tx-icon-print { 0% { transform: none; } 25% { transform: translateY(-1.5px); } 60% { transform: translateY(.4px); } 100% { transform: none; } }
+@keyframes tx-icon-coin { 0% { transform: none; opacity: 1; } 32% { transform: translateY(5px); opacity: 0; } 33% { transform: translateY(-5px); opacity: 0; } 70% { transform: translateY(.6px); opacity: 1; } 85% { transform: translateY(-.3px); } 100% { transform: none; opacity: 1; } }
+@keyframes tx-icon-squash { 0%, 26% { transform: none; } 36% { transform: scale(1.03, .92); } 52% { transform: scale(.99, 1.02); } 66%, 100% { transform: none; } }
+@keyframes tx-icon-rise { 0% { transform: none; } 25% { transform: translateY(2.5px); opacity: .4; } 65% { transform: translateY(-1.2px); opacity: 1; } 100% { transform: none; } }
+@keyframes tx-icon-nod { 0%, 100% { transform: none; } 40% { transform: translateY(-1.2px); } 70% { transform: translateY(.3px); } }
+@keyframes tx-icon-press { 0% { transform: none; } 30% { transform: translateY(3.5px); } 42% { transform: translateY(3.5px) scaleY(.9); } 70% { transform: translateY(-.6px); } 100% { transform: none; } }
+@keyframes tx-icon-ink { 0%, 34% { stroke: currentColor; stroke-width: var(--tx-icon-stroke, 1.75); } 46% { stroke: var(--tx-success, #338756); stroke-width: 3; } 100% { stroke: var(--tx-success, #338756); stroke-width: var(--tx-icon-stroke, 1.75); } }
+@keyframes tx-icon-grow { 0% { transform: scaleY(.15); } 65% { transform: scaleY(1.08); } 100% { transform: scaleY(1); } }
+@keyframes tx-icon-swing { 0% { transform: none; } 15% { transform: rotate(16deg); } 35% { transform: rotate(-12deg); } 55% { transform: rotate(8deg); } 75% { transform: rotate(-4deg); } 100% { transform: none; } }
+@keyframes tx-icon-clap { 0% { transform: none; } 18% { transform: translateX(-1.6px); } 38% { transform: translateX(1.3px); } 58% { transform: translateX(-.7px); } 100% { transform: none; } }
+@keyframes tx-icon-flash { 0% { opacity: 0; } 25%, 65% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes tx-icon-tick { 0%, 100% { transform: none; } 45% { transform: translateY(-1.6px); } }
+@keyframes tx-icon-drop { 0% { opacity: 0; transform: translateY(-3px); } 20% { opacity: 1; } 52% { opacity: 1; transform: translateY(7px); } 68%, 100% { opacity: 0; transform: translateY(7px); } }
+@keyframes tx-icon-bump { 0%, 48% { transform: none; } 60% { transform: translateY(.9px) scale(1.02, .97); } 76% { transform: translateY(-.3px); } 100% { transform: none; } }
+@keyframes tx-icon-pulse { 0% { transform: none; } 35% { transform: scale(.88); } 70% { transform: scale(1.05); } 100% { transform: none; } }
+@keyframes tx-icon-lid { 0% { transform: none; } 35%, 70% { transform: translate(-.4px, -1.8px) rotate(-20deg); } 100% { transform: none; } }
+@keyframes tx-icon-dl { 0% { transform: none; opacity: 1; } 35% { transform: translateY(5px); opacity: 0; } 36% { transform: translateY(-6px); opacity: 0; } 75% { transform: translateY(.6px); opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes tx-icon-tray { 0%, 28% { transform: none; } 38% { transform: scaleY(.78); } 58%, 100% { transform: none; } }
+@keyframes tx-icon-scan { 0%, 100% { transform: none; } 25% { transform: translate(-1.2px, -1px) rotate(-6deg); } 50% { transform: translate(1px, -1.4px) rotate(4deg); } 75% { transform: translate(.6px, .8px); } }
+@keyframes tx-icon-turn { 0% { transform: none; } 60% { transform: rotate(100deg) scale(.85); } 100% { transform: rotate(90deg); } }
+@keyframes tx-icon-plus { 0% { transform: none; } 35% { transform: rotate(45deg) scale(.8); } 70% { transform: rotate(90deg) scale(1.1); } 100% { transform: rotate(90deg); } }
+@keyframes tx-icon-write { 0%, 100% { transform: none; } 20% { transform: translate(1px, -.5px) rotate(-4deg); } 40% { transform: translate(2px, .3px) rotate(2deg); } 60% { transform: translate(3px, -.4px) rotate(-3deg); } 80% { transform: translate(1.5px, 0); } }
+@keyframes tx-icon-jump { 0%, 100% { transform: none; } 30% { transform: translateY(-2.5px); } 55% { transform: translateY(.4px); } 75% { transform: translateY(-.6px); } }
+@keyframes tx-icon-wobble { 0%, 100% { transform: none; } 15% { transform: rotate(-8deg); } 35% { transform: rotate(7deg); } 55% { transform: rotate(-4deg); } 75% { transform: rotate(2deg); } }
+@keyframes tx-icon-blink { 0%, 40%, 80% { opacity: 1; } 20%, 60% { opacity: 0; } }
+@keyframes tx-icon-nope { 0%, 100% { transform: none; } 20% { transform: translateX(-2px); } 40% { transform: translateX(2px); } 60% { transform: translateX(-1.5px); } 80% { transform: translateX(1px); } }
+@keyframes tx-icon-tilt { 0%, 100% { transform: none; } 35% { transform: rotate(-6deg) translateY(-1px); } 70% { transform: rotate(2deg); } }
+@keyframes tx-icon-shrug { 0%, 100% { transform: none; } 40% { transform: scaleY(1.08); } 70% { transform: scaleY(.97); } }
+@keyframes tx-icon-lift { 0%, 100% { transform: none; } 30%, 55% { transform: translateY(-2.5px); } 75% { transform: translateY(.4px); } }
+@keyframes tx-icon-jiggle { 0%, 70%, 100% { transform: none; } 78% { transform: rotate(-4deg); } 86% { transform: rotate(3deg); } 94% { transform: rotate(-1deg); } }
+@keyframes tx-icon-half { 0% { transform: none; } 80% { transform: rotate(200deg); } 100% { transform: rotate(180deg); } }
+@keyframes tx-icon-feed { 0% { transform: translateY(-4px); opacity: 0; } 15% { opacity: 1; } 70% { transform: translateY(.5px); } 100% { transform: none; opacity: 1; } }
+@keyframes tx-icon-ul { 0% { transform: none; opacity: 1; } 35% { transform: translateY(-5px); opacity: 0; } 36% { transform: translateY(6px); opacity: 0; } 75% { transform: translateY(-.6px); opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes tx-icon-peel { 0% { transform: translate(-5px, -5px); opacity: .3; } 60% { transform: translate(.6px, .6px); opacity: 1; } 100% { transform: none; } }
+@keyframes tx-icon-nudge { 0%, 45%, 100% { transform: none; } 25% { transform: translateX(2.5px); } 65% { transform: translateX(1.5px); } }
+@keyframes tx-icon-trail { 0% { opacity: 0; } 25% { opacity: .45; transform: translateX(2px); } 50%, 100% { opacity: 0; transform: none; } }
+@keyframes tx-icon-fall { 0% { opacity: 0; transform: translateY(-2px); } 20% { opacity: 1; } 60% { opacity: 1; transform: translateY(7px); } 75%, 100% { opacity: 0; transform: translateY(9px); } }
+@keyframes tx-icon-flap { 0%, 100% { transform: none; } 35%, 70% { transform: scaleY(-1); } }
+@keyframes tx-icon-sweep { to { transform: rotate(360deg); } }
+@keyframes tx-icon-docs-flip { 0% { opacity: 0; transform: none; } 12% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: scaleX(-1); } }
+@keyframes tx-icon-docs-fold { 0%, 100% { transform: none; } 35% { transform: scaleX(.72); } 70% { transform: scaleX(1.04); } }
+@keyframes tx-icon-docs-back { 0%, 45%, 100% { transform: none; } 25% { transform: translateX(-2.5px); } 65% { transform: translateX(-1.5px); } }
+@keyframes tx-icon-extras-scan { 0% { opacity: 0; transform: translateY(-6px); } 20%, 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(6px); } }
+@keyframes tx-icon-extras-snipa { 0%, 100% { transform: none; } 35% { transform: rotate(9deg); } 65% { transform: rotate(-2deg); } }
+@keyframes tx-icon-extras-snipb { 0%, 100% { transform: none; } 35% { transform: rotate(-9deg); } 65% { transform: rotate(2deg); } }
+@keyframes tx-icon-money-swipe { 0%, 100% { transform: none; } 30% { transform: translateX(-2px) rotate(-3deg); } 65% { transform: translateX(1.5px) rotate(1deg); } }
+@keyframes tx-icon-money-flutter { 0%, 100% { transform: none; } 30% { transform: skewY(-4deg) scaleX(.97); } 60% { transform: skewY(3deg); } 85% { transform: skewY(-1deg); } }
+@keyframes tx-icon-money-flip { 0%, 50%, 100% { transform: none; } 25%, 75% { transform: scaleX(.12); } }
+@keyframes tx-icon-money-key { 0%, 100% { transform: none; } 40% { transform: translateY(1px); } }
+@keyframes tx-icon-money-open { 0%, 100% { transform: none; } 35%, 65% { transform: translateY(1.3px); } }
+@keyframes tx-icon-money-scan { 0% { opacity: 0; transform: translateY(-5px); } 15% { opacity: 1; } 50% { transform: translateY(5px); } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(-5px); } }
+@keyframes tx-icon-money-back { 0%, 45%, 100% { transform: none; } 25% { transform: translateX(-2px); } 65% { transform: translateX(-1px); } }
+@keyframes tx-icon-money-rewind { 0% { transform: none; } 60% { transform: rotate(-45deg); } 100% { transform: none; } }
+@keyframes tx-icon-stock-back { 0%, 45%, 100% { transform: none; } 25% { transform: translateX(-2.5px); } 65% { transform: translateX(-1.5px); } }
+@keyframes tx-icon-stock-up { 0%, 45%, 100% { transform: none; } 25% { transform: translateY(-2.5px); } 65% { transform: translateY(-1.5px); } }
+@keyframes tx-icon-stock-down { 0%, 45%, 100% { transform: none; } 25% { transform: translateY(2.5px); } 65% { transform: translateY(1.5px); } }
+@keyframes tx-icon-stock-rise { 0% { opacity: 0; transform: none; } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-5px); } }
+@keyframes tx-icon-stock-globe { 0%, 100% { transform: none; } 50% { transform: scaleX(.2); } }
+@keyframes tx-icon-system-out-l { 0%, 100% { transform: none; } 40% { transform: translateX(-1.6px); } }
+@keyframes tx-icon-system-out-r { 0%, 100% { transform: none; } 40% { transform: translateX(1.6px); } }
+@keyframes tx-icon-system-wave { 0%, 100% { opacity: 1; } 35% { opacity: .15; } }
+@keyframes tx-icon-system-tap { 0%, 100% { transform: none; } 35% { transform: translate(-1.2px, -1.2px) scale(.9); } 60% { transform: translate(.3px, .3px); } }
+@keyframes tx-icon-system-door { 0%, 100% { transform: none; } 40%, 60% { transform: scaleX(.55); } }
+@keyframes tx-icon-system-blink { 0%, 100% { transform: none; } 40% { transform: scaleY(.1); } 60% { transform: none; } }
+@keyframes tx-icon-system-hammer { 0% { transform: none; } 30% { transform: rotate(-18deg); } 50% { transform: rotate(5deg); } 65%, 100% { transform: none; } }
+@keyframes tx-icon-system-slide { 0%, 100% { transform: none; } 40%, 60% { transform: translateX(var(--tx-dx, 0px)); } }
+@keyframes tx-icon-system-drift { 0%, 100% { transform: none; } 35% { transform: translateX(1.2px) scale(1.04); } 70% { transform: translateX(-.4px); } }
+@keyframes tx-icon-time-down { 0%, 100% { transform: none; } 45% { transform: translateY(1.6px); } }
+@keyframes tx-icon-time-slice { 0%, 100% { transform: none; } 45% { transform: translate(1.2px, -1.2px); } }
+@keyframes tx-icon-time-needle { 0% { transform: none; } 30% { transform: rotate(-75deg); } 65% { transform: rotate(20deg); } 85% { transform: rotate(-6deg); } 100% { transform: none; } }
+@keyframes tx-icon-time-flutter { 0%, 100% { transform: none; } 25% { transform: skewY(-5deg) scaleX(.96); } 50% { transform: skewY(3deg); } 75% { transform: skewY(-1.5deg); } }
+@keyframes tx-icon-time-beat { 0%, 70%, 100% { transform: none; } 15% { transform: scale(1.12); } 30% { transform: scale(.96); } 45% { transform: scale(1.07); } }
+@keyframes tx-icon-time-ring { 0%, 80%, 100% { transform: none; } 10%, 30% { transform: rotate(-8deg); } 20%, 40% { transform: rotate(8deg); } 50% { transform: rotate(-5deg); } 60% { transform: rotate(4deg); } 70% { transform: rotate(-2deg); } }
+@keyframes tx-icon-time-rewind { to { transform: rotate(-360deg); } }
+@keyframes tx-icon-time-fly { 0% { transform: none; opacity: 1; } 35% { transform: translate(4px, -4px); opacity: 0; } 36% { transform: translate(-4px, 4px); opacity: 0; } 80% { transform: translate(.4px, -.4px); opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes tx-icon-time-left { 0%, 100% { transform: none; } 40% { transform: translateX(-1.5px); } }
+@keyframes tx-icon-time-right { 0%, 100% { transform: none; } 40% { transform: translateX(1.5px); } }
+@keyframes tx-icon-ui-diag { 0%, 45%, 100% { transform: none; } 25% { transform: translate(2px, -2px); } 65% { transform: translate(1px, -1px); } }
+@keyframes tx-icon-ui-up { 0%, 100% { transform: none; } 40% { transform: translateY(-2px); } }
+@keyframes tx-icon-ui-down { 0%, 100% { transform: none; } 40% { transform: translateY(2px); } }
+@keyframes tx-icon-ui-bold { 0%, 100% { stroke-width: var(--tx-icon-stroke, 1.75); } 45% { stroke-width: 2.8; } }
+@keyframes tx-icon-ui-lean { 0%, 100% { transform: none; } 45% { transform: skewX(-10deg); } }
+@keyframes tx-icon-ui-paint { 0% { transform: scaleX(.1); } 100% { transform: none; } }
+@keyframes tx-icon-ui-reel { 0% { transform: none; } 50% { transform: translateY(4.5px); opacity: 0; } 51% { transform: translateY(-4.5px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes tx-icon-ui-strike { 0% { transform: none; } 35% { transform: rotate(-22deg); } 55% { transform: rotate(4deg); } 72% { transform: rotate(-3deg); } 100% { transform: none; } }
+@keyframes tx-icon-ui-ne { 0%, 100% { transform: none; } 40% { transform: translate(1.2px, -1.2px); } }
+@keyframes tx-icon-ui-sw { 0%, 100% { transform: none; } 40% { transform: translate(-1.2px, 1.2px); } }
+@keyframes tx-icon-ui-stick { 0%, 100% { transform: none; } 40% { transform: translateY(2px); } 70% { transform: translateY(-.4px); } }
+@keyframes tx-icon-ui-snap { 0% { transform: none; } 40% { transform: translate(1.5px, -1.5px) rotate(6deg); } 70% { transform: translate(-.3px, .3px); } 100% { transform: none; } }
+@keyframes tx-icon-ui-back { 0%, 45%, 100% { transform: none; } 25% { transform: translateX(-2.5px); } 65% { transform: translateX(-1px); } }
+@keyframes tx-icon-ui-zoom { 0%, 100% { transform: none; } 45% { transform: scale(1.12); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tx-icon * { animation: none !important; }
+}
+}

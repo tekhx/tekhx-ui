@@ -1,0 +1,17 @@
+/* PageHeader. */
+@layer tx.components {
+  .tx-page-header { display: grid; gap: 10px; min-width: 0; color: var(--tx-fg); }
+  .tx-page-header-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
+  .tx-page-header-heading { min-width: 0; flex: 1 1 280px; }
+  .tx-page-header-title { margin: 0; font-size: var(--tx-fs-3xl); font-weight: var(--tx-fw-bold); line-height: var(--tx-lh-tight); letter-spacing: var(--tx-tracking-display); }
+  .tx-page-header-description { margin: 6px 0 0; font-size: var(--tx-fs-md); color: var(--tx-fg-muted); line-height: var(--tx-lh); max-width: 72ch; }
+  .tx-page-header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tx-page-header-extra { margin-top: 4px; }
+  @media print { .tx-page-header-actions { display: none; } }
+  .tx-page-header[data-sticky] {
+    position: sticky; top: 0; z-index: 5; padding-block: 12px;
+    background: var(--tx-page-header-bg, var(--tx-bg)); border-bottom: 1px solid var(--tx-hairline);
+  }
+  /* A phone on its side has no height to spare for a pinned header: it scrolls with the page. */
+  @media (max-height: 560px) { .tx-page-header[data-sticky] { position: relative; } }
+}

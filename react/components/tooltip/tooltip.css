@@ -1,0 +1,44 @@
+/* Tooltip. A frosted ink chip on paper, a frosted light chip at night (--tx-frost-tooltip;
+   solid when frosting is off). Fades in, growing a touch out of its trigger. */
+@layer tx.components {
+  .tx-tooltip {
+    position: fixed;
+    z-index: var(--tx-z-tooltip);
+    max-width: min(280px, calc(100vw - 16px));
+    padding: 5px 9px;
+    border-radius: var(--tx-r-sm);
+    background: var(--tx-frost-tooltip);
+    -webkit-backdrop-filter: var(--tx-frost-filter);
+    backdrop-filter: var(--tx-frost-filter);
+    color: var(--tx-neutral-solid-fg);
+    font-family: var(--tx-font-sans);
+    font-size: var(--tx-fs-xs);
+    font-weight: var(--tx-fw-medium);
+    letter-spacing: var(--tx-tracking-label);
+    line-height: 1.4;
+    overflow-wrap: break-word;
+    box-shadow: var(--tx-elev-float);
+    pointer-events: auto;
+    transform-origin: var(--tx-origin);
+    animation: tx-tooltip-in var(--tx-dur-fast) var(--tx-ease);
+  }
+  .tx-tooltip[data-state="closed"] { animation: tx-tooltip-out var(--tx-dur-fast) var(--tx-ease) forwards; }
+
+  .tx-tooltip-arrow {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: inherit;
+    transform: translate(-50%, -50%) rotate(45deg);
+    border-radius: 1px;
+  }
+  .tx-tooltip[data-side="top"] > .tx-tooltip-arrow { top: 100%; transform: translate(-50%, -60%) rotate(45deg); }
+  .tx-tooltip[data-side="bottom"] > .tx-tooltip-arrow { top: 0; transform: translate(-50%, -40%) rotate(45deg); }
+  .tx-tooltip[data-side="left"] > .tx-tooltip-arrow { left: 100%; transform: translate(-60%, -50%) rotate(45deg); }
+  .tx-tooltip[data-side="right"] > .tx-tooltip-arrow { left: 0; transform: translate(-40%, -50%) rotate(45deg); }
+
+  @keyframes tx-tooltip-in { from { opacity: 0; scale: 0.94; } }
+  @keyframes tx-tooltip-out { to { opacity: 0; } }
+  /* A key named inside a tooltip: "Close  Esc". */
+  .tx-tooltip-kbd { display: inline-block; margin-left: 6px; padding: 0 5px; border-radius: 4px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); font: inherit; font-size: 0.85em; line-height: 1.5; opacity: 0.8; }
+}

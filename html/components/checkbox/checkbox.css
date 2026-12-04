@@ -1,0 +1,86 @@
+/* Checkbox. A real <input type="checkbox"> (.tx-checkbox-input) lies invisible over
+   the drawn box (.tx-checkbox-control), so every state is plain CSS on the input:
+   :checked, :indeterminate, :disabled, :focus-visible. Restyle with
+   [data-size], [data-invalid], [data-disabled] on the root, or `.tx-checkbox:has(:checked)`. */
+@layer tx.components {
+  .tx-checkbox {
+    --_s: 16px;
+    --_lh: 20px;
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    color: var(--tx-fg);
+    font-size: var(--tx-fs-md);
+    line-height: var(--_lh);
+    vertical-align: middle;
+  }
+  label.tx-checkbox { cursor: pointer; }
+  .tx-checkbox[data-size="sm"] { --_s: 14px; --_lh: 18px; font-size: var(--tx-fs-sm); gap: 6px; }
+
+  .tx-checkbox-box {
+    position: relative;
+    flex: none;
+    width: var(--_s);
+    height: var(--_s);
+    margin-top: calc((var(--_lh) - var(--_s)) / 2);
+  }
+  /* The box alone (no label) sits on the text baseline's centre, not above it. */
+  span.tx-checkbox > .tx-checkbox-box { margin-top: 0; }
+  span.tx-checkbox { align-items: center; }
+
+  .tx-checkbox-input {
+    position: absolute;
+    inset: -4px;
+    width: calc(100% + 8px);
+    height: calc(100% + 8px);
+    margin: 0;
+    opacity: 0;
+    z-index: 1;
+    cursor: pointer;
+  }
+  .tx-checkbox-input:disabled { cursor: not-allowed; }
+
+  .tx-checkbox-control {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: var(--tx-control);
+    border: 1px solid var(--tx-control-border);
+    border-radius: 4.5px;
+    box-shadow: 0 0.5px 1.5px rgb(0 0 0 / 0.1);
+    color: var(--tx-accent-fg);
+    transition: background-color var(--tx-dur-fast) var(--tx-ease), border-color var(--tx-dur-fast) var(--tx-ease);
+  }
+  .tx-checkbox-control > svg {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity var(--tx-dur-fast) var(--tx-ease), transform var(--tx-dur-spring-gentle, var(--tx-dur)) var(--tx-spring-gentle, var(--tx-ease));
+  }
+
+  .tx-checkbox-input:hover:not(:disabled) + .tx-checkbox-control { border-color: var(--tx-accent); }
+  .tx-checkbox-input:checked + .tx-checkbox-control,
+  .tx-checkbox-input:indeterminate + .tx-checkbox-control { background: var(--tx-accent); border-color: var(--tx-accent); }
+  .tx-checkbox-input:checked:hover:not(:disabled) + .tx-checkbox-control,
+  .tx-checkbox-input:indeterminate:hover:not(:disabled) + .tx-checkbox-control { background: var(--tx-accent-hover); border-color: var(--tx-accent-hover); }
+  .tx-checkbox-input:checked:not(:indeterminate) + .tx-checkbox-control > .tx-checkbox-check,
+  .tx-checkbox-input:indeterminate + .tx-checkbox-control > .tx-checkbox-dash { opacity: 1; transform: none; }
+  .tx-checkbox-input:focus-visible + .tx-checkbox-control { outline: var(--tx-focus-ring); outline-offset: var(--tx-focus-offset); }
+
+  .tx-checkbox[data-invalid] .tx-checkbox-control { border-color: var(--tx-danger); }
+
+  .tx-checkbox[data-disabled] { cursor: not-allowed; color: var(--tx-fg-disabled); }
+  .tx-checkbox-input:disabled + .tx-checkbox-control { background: var(--tx-surface-3); border-color: var(--tx-border); box-shadow: none; color: var(--tx-fg-disabled); }
+  .tx-checkbox-input:disabled:checked + .tx-checkbox-control,
+  .tx-checkbox-input:disabled:indeterminate + .tx-checkbox-control { background: var(--tx-border-strong); border-color: var(--tx-border-strong); color: var(--tx-surface); }
+
+  .tx-checkbox-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .tx-checkbox-label { color: inherit; }
+  .tx-checkbox-description { color: var(--tx-fg-subtle); font-size: var(--tx-fs-sm); line-height: var(--tx-lh-tight); }
+  .tx-checkbox[data-size="sm"] .tx-checkbox-description { font-size: var(--tx-fs-xs); }
+  .tx-checkbox[data-disabled] .tx-checkbox-description { color: var(--tx-fg-disabled); }
+}

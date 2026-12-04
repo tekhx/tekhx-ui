@@ -1,0 +1,20 @@
+/* Shares the face of .tx-input (see input.css); only the height differs. */
+@layer tx.components {
+  .tx-textarea { height: auto; align-items: stretch; padding: 0; }
+  .tx-textarea-field {
+    flex: 1;
+    min-width: 0;
+    min-height: calc(var(--tx-h-md) - 2px);
+    padding: 8px 12px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--tx-fs-md);
+    line-height: var(--tx-lh);
+    resize: vertical;
+  }
+  .tx-textarea-field[data-autoresize] { resize: none; overflow-y: auto; }
+  .tx-textarea-field:disabled { cursor: not-allowed; }
+}

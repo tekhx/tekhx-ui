@@ -1,0 +1,102 @@
+/* SegmentedControl — the Mac's segmented control: a recessed track and a raised pill that
+   slides (on a gentle spring) to the chosen segment. Hooks: .tx-segmented[data-size]
+   [data-full-width][data-disabled], .tx-segmented-item[data-state="on"|"off"][data-icon-only],
+   .tx-segmented-pill (placed by --_pill-x / --_pill-w once measured; until then the chosen
+   segment paints its own pill, so it reads right without JavaScript). */
+@layer tx.components {
+  .tx-segmented {
+    --_h: var(--tx-h-sm);
+    --_pad: 3px;
+    --_fs: var(--tx-fs-sm);
+    --_r: calc(var(--tx-r-sm) + 2px);
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: stretch;
+    gap: 0;
+    max-width: 100%;
+    height: var(--_h);
+    padding: var(--_pad);
+    border-radius: var(--_r);
+    background: color-mix(in srgb, var(--tx-fg) 7%, var(--tx-surface));
+    box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--tx-fg) 6%, transparent);
+    overflow-x: auto;
+    scrollbar-width: none;
+    font-family: var(--tx-font-sans);
+    vertical-align: middle;
+  }
+  .tx-segmented::-webkit-scrollbar { display: none; }
+  /* Heights match the kit's controls: "md" sits beside a small button, "lg" beside a default one. */
+  .tx-segmented[data-size="sm"] { --_h: 28px; --_pad: 2px; --_fs: var(--tx-fs-xs); }
+  .tx-segmented[data-size="lg"] { --_h: var(--tx-h-md); --_fs: var(--tx-fs-md); }
+  .tx-segmented[data-full-width] { display: flex; width: 100%; }
+  .tx-segmented[data-full-width] > .tx-segmented-item { flex: 1 1 0; }
+  .tx-segmented[data-disabled] { opacity: 0.55; }
+
+  .tx-segmented-pill {
+    position: absolute;
+    z-index: 0;
+    top: var(--_pad);
+    bottom: var(--_pad);
+    left: 0;
+    width: var(--_pill-w);
+    translate: var(--_pill-x) 0;
+    border-radius: calc(var(--_r) - var(--_pad));
+    background: var(--tx-surface);
+    box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.1), 0 2px 6px -2px rgb(0 0 0 / 0.12);
+    pointer-events: none;
+  }
+  .tx-segmented-pill[data-animate] {
+    transition: translate var(--tx-dur-spring-gentle, var(--tx-dur)) var(--tx-spring-gentle, var(--tx-ease)), width var(--tx-dur-spring-gentle, var(--tx-dur)) var(--tx-spring-gentle, var(--tx-ease));
+  }
+  [data-theme="dark"] .tx-segmented { background: color-mix(in srgb, var(--tx-fg) 6%, var(--tx-surface-2)); box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.4); }
+  [data-theme="dark"] .tx-segmented-pill { background: color-mix(in srgb, var(--tx-fg) 16%, var(--tx-surface)); box-shadow: inset 0 0.5px 0 rgb(255 255 255 / 0.12), 0 1px 3px rgb(0 0 0 / 0.4); }
+
+  .tx-segmented-item {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 0 12px;
+    border: 0;
+    border-radius: calc(var(--_r) - var(--_pad));
+    background: transparent;
+    color: var(--tx-fg-muted);
+    font: inherit;
+    font-size: var(--_fs);
+    font-weight: var(--tx-fw-medium);
+    letter-spacing: var(--tx-tracking-body);
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--tx-dur-fast) var(--tx-ease);
+  }
+  .tx-segmented[data-size="sm"] .tx-segmented-item { padding: 0 9px; gap: 5px; letter-spacing: var(--tx-tracking-label); }
+  .tx-segmented-item[data-icon-only] { padding: 0; aspect-ratio: 1.3; }
+  /* Hairline dividers between unchosen neighbours, as on the Mac. */
+  .tx-segmented-item + .tx-segmented-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 25%;
+    bottom: 25%;
+    width: 1px;
+    background: color-mix(in srgb, var(--tx-fg) 12%, transparent);
+    transition: opacity var(--tx-dur-fast) var(--tx-ease);
+  }
+  .tx-segmented-item[data-state="on"]::before,
+  .tx-segmented-item[data-state="on"] + .tx-segmented-item::before { opacity: 0; }
+  .tx-segmented-item:hover:not(:disabled) { color: var(--tx-fg); }
+  .tx-segmented-item[data-state="on"] { color: var(--tx-fg); }
+  /* Before the pill is measured (server render, no JavaScript): the chosen segment is the pill. */
+  .tx-segmented:not([data-pill]) .tx-segmented-item[data-state="on"] { background: var(--tx-surface); box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.1); }
+  .tx-segmented-item:focus-visible { outline: var(--tx-focus-ring); outline-offset: -1px; }
+  .tx-segmented-item:disabled { color: var(--tx-fg-disabled); cursor: not-allowed; }
+  .tx-segmented-icon { display: inline-grid; place-items: center; flex: none; font-size: 16px; }
+  .tx-segmented-icon > svg { width: 1em; height: 1em; }
+  .tx-segmented[data-size="sm"] .tx-segmented-icon { font-size: 14px; }
+  .tx-segmented-label { overflow: hidden; text-overflow: ellipsis; }
+}

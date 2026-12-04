@@ -1,0 +1,87 @@
+/* Switch, in the Mac's proportions (a 1.7:1 pill, the knob filling its height) with a
+   gentle spring. A real <input type="checkbox" role="switch"> (.tx-switch-input) lies
+   invisible over the drawn track, so states are plain CSS on the input:
+   :checked, :disabled, :focus-visible. Root attributes: [data-size],
+   [data-label-position], [data-invalid], [data-disabled]. */
+@layer tx.components {
+  .tx-switch {
+    --_w: 34px;
+    --_h: 20px;
+    --_pad: 2px;
+    --_lh: 20px;
+    --_thumb: var(--tx-surface);
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+    color: var(--tx-fg);
+    font-size: var(--tx-fs-md);
+    line-height: var(--_lh);
+    vertical-align: middle;
+  }
+  [data-theme="dark"] .tx-switch { --_thumb: var(--tx-fg); }
+  label.tx-switch { cursor: pointer; }
+  .tx-switch[data-size="sm"] { --_w: 28px; --_h: 16px; --_lh: 18px; font-size: var(--tx-fs-sm); gap: 8px; }
+  /* Settings row: text left, switch right, filling the row. */
+  .tx-switch[data-label-position="start"] { flex-direction: row-reverse; justify-content: space-between; display: flex; width: 100%; gap: 16px; }
+
+  .tx-switch-box {
+    position: relative;
+    flex: none;
+    width: var(--_w);
+    height: var(--_h);
+    margin-top: calc((var(--_lh) - var(--_h)) / 2);
+  }
+  span.tx-switch { align-items: center; }
+  span.tx-switch > .tx-switch-box { margin-top: 0; }
+
+  .tx-switch-input {
+    position: absolute;
+    inset: -4px;
+    width: calc(100% + 8px);
+    height: calc(100% + 8px);
+    margin: 0;
+    opacity: 0;
+    z-index: 1;
+    cursor: pointer;
+  }
+  .tx-switch-input:disabled { cursor: not-allowed; }
+
+  .tx-switch-track {
+    position: absolute;
+    inset: 0;
+    background: var(--tx-control-border); /* off: the thumb and the track stay ≥ 3:1 apart (WCAG 1.4.11) */
+    border-radius: var(--tx-r-full);
+    transition: background-color var(--tx-dur) var(--tx-ease);
+  }
+  .tx-switch-thumb {
+    position: absolute;
+    top: var(--_pad);
+    left: var(--_pad);
+    width: calc(var(--_h) - var(--_pad) * 2);
+    height: calc(var(--_h) - var(--_pad) * 2);
+    background: var(--_thumb);
+    border-radius: 50%;
+    box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.2), 0 2px 5px -1px rgb(0 0 0 / 0.16);
+    transition: transform var(--tx-dur-spring-gentle, var(--tx-dur)) var(--tx-spring-gentle, var(--tx-ease));
+  }
+
+  .tx-switch-input:hover:not(:disabled) + .tx-switch-track { background: var(--tx-control-border-hover); }
+  .tx-switch-input:checked + .tx-switch-track { background: var(--tx-accent); }
+  .tx-switch-input:checked:hover:not(:disabled) + .tx-switch-track { background: var(--tx-accent-hover); }
+  .tx-switch-input:checked + .tx-switch-track > .tx-switch-thumb { transform: translateX(calc(var(--_w) - var(--_h))); }
+  .tx-switch-input:focus-visible + .tx-switch-track { outline: var(--tx-focus-ring); outline-offset: var(--tx-focus-offset); }
+  .tx-switch-track { box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.06); }
+
+  .tx-switch[data-invalid] .tx-switch-track { box-shadow: 0 0 0 1px var(--tx-danger); }
+
+  .tx-switch[data-disabled] { cursor: not-allowed; color: var(--tx-fg-disabled); }
+  .tx-switch-input:disabled + .tx-switch-track { background: var(--tx-surface-3); box-shadow: inset 0 0 0 1px var(--tx-border); }
+  .tx-switch-input:disabled:checked + .tx-switch-track { background: var(--tx-accent-border); box-shadow: none; }
+  .tx-switch-input:disabled + .tx-switch-track > .tx-switch-thumb { box-shadow: none; opacity: 0.7; }
+
+  .tx-switch-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .tx-switch-description { color: var(--tx-fg-subtle); font-size: var(--tx-fs-sm); line-height: var(--tx-lh-tight); }
+  .tx-switch[data-size="sm"] .tx-switch-description { font-size: var(--tx-fs-xs); }
+  .tx-switch[data-disabled] .tx-switch-description { color: var(--tx-fg-disabled); }
+}

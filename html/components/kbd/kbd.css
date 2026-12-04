@@ -1,0 +1,26 @@
+/* Kbd — a key cap. A shortcut with `keys` is a .tx-kbd-combo holding caps and separators. */
+@layer tx.components {
+  .tx-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border: 1px solid var(--tx-border);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    background: var(--tx-surface-2);
+    color: var(--tx-fg-muted);
+    font-family: var(--tx-font-sans);
+    font-size: var(--tx-fs-xs);
+    font-weight: var(--tx-fw-medium);
+    letter-spacing: var(--tx-tracking-label);
+    line-height: 1;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+  .tx-kbd[data-size="sm"] { min-width: 20px; height: 20px; padding: 0 5px; font-size: 11px; border-radius: 4px; }
+  .tx-kbd-combo { display: inline-flex; align-items: center; gap: 4px; font: inherit; vertical-align: middle; }
+  .tx-kbd-sep { color: var(--tx-fg-subtle); font-size: var(--tx-fs-xs); }
+}
