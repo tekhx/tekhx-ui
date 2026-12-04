@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+
 /* The two registries. Written into tekhx-ui.json by `init`, so a project shows
    where it installs from; `--registry` / `--pro-registry` override them per command. */
 
@@ -12,4 +14,5 @@ export const DOCS_URL = "https://ui.tekhx.com/docs";
 export const CONFIG_FILE = "tekhx-ui.json";
 /** Header carrying the machine's activation id (from `login`). */
 export const ACTIVATION_HEADER = "x-tekhx-activation";
-export const CLI_VERSION = "0.1.0";
+/** The published package's own version (package.json ships in the tarball), so `--version` never drifts. */
+export const CLI_VERSION = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
