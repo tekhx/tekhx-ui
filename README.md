@@ -5,6 +5,9 @@ office needs. This repository is the **free, MIT-licensed** part of [Tekhx UI](h
 components with their source, their plain HTML + Tailwind version, the `tekhx-ui` CLI and the `tekhx-ui-mcp`
 server for AI editors.
 
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/tekhx/tekhx-ui)
+[![Tekhx UI MCP server](https://mcprush.com/badge/tekhx-ui-mcp/card.svg)](https://mcprush.com/to/tekhx-ui-mcp?ref=badge)
+
 **[Live demo](https://ui.tekhx.com/demo/)** — a whole back office built from the kit ·
 **[Docs](https://ui.tekhx.com/docs/)** · **[Free components](https://ui.tekhx.com/free/)**
 
